@@ -11,6 +11,7 @@ local U = require(R.Shared.Upgrades)
 local Config = require(R.Shared.Configuracoes)
 local Abreviar = require(script.Parent.FormatarNumero).Inteiro
 local Janela = require(script.Parent.PainelProgressao)
+local Sons = require(script.Parent.SonsJogo)
 
 local Painel = {}
 Painel.__index = Painel
@@ -109,6 +110,20 @@ self:Atualizar()
 local ok, sucesso, msg = pcall(self._rede.fetch, self._rede, metodo, ...)
 if self._destruido then return end
 self._enviando = false
+local primeiroArg = ...
+if metodo == "Comprar" then
+if ok and sucesso == true and type(msg) == "string" then
+Sons.Tocar(if primeiroArg == "Expansao" then "Expansao" else "Compra")
+else
+Sons.Tocar("Recusa")
+end
+elseif metodo == "Velocidade" then
+if ok and sucesso == true then
+Sons.TocarVelocidade(primeiroArg, self._jogador:GetAttribute("Upgrade_Motores") or 1)
+else
+Sons.Tocar("Recusa")
+end
+end
 self._resposta.Text = ok and type(msg) == "string" and msg or "Falha de comunicação. Tente novamente."
 self:Atualizar()
 return ok and sucesso

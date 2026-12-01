@@ -13,6 +13,7 @@ local HttpService = game:GetService("HttpService")
 local ServerScriptService = game:GetService("ServerScriptService")
 local InteiroGrande = require(ServerScriptService:WaitForChild("InteiroGrande"))
 local CatalogoMaquinas = require(ReplicatedStorage.Shared.CatalogoMaquinas)
+local DisponibilidadeLoja = require(ReplicatedStorage.Shared.DisponibilidadeLoja)
 local Configuracoes = require(ReplicatedStorage.Shared.Configuracoes)
 local Beta = require(ReplicatedStorage.Shared.RecompensasBeta)
 local PrimeiraFabrica = require(ReplicatedStorage.Shared.PrimeiraFabrica)
@@ -48,7 +49,7 @@ end
 function DadosJogador.new(jogador, perfil)
 	-- O objeto guarda quem recebe os atributos e qual perfil deve ser alterado. Os metodos compartilham essa
 	-- sessao; criar o objeto nao faz uma copia nem abre outra sessao.
-	return setmetatable({ _jogador = jogador, _perfil = perfil, _ganhos = "0", _recebido="0", _amostrasGanhos={} }, DadosJogador)
+	return setmetatable({ _jogador = jogador, _perfil = perfil, _ganhos = "0", _recebido="0", _amostrasGanhos={}, _verificarAutoBlueprintDinheiro=true }, DadosJogador)
 end
 
 -- Consulta IsActive do perfil antes de permitir alteracoes de jogo. A sessao pode terminar enquanto o jogador
@@ -196,10 +197,10 @@ end
 -- Atualiza os atributos replicados usados pelo cliente para quantidade e configuracao deste tipo. A
 -- configuracao e escrita antes da quantidade para que a troca de estoque ja tenha sua definicao correspondente
 -- publicada.
-function DadosJogador:_PublicarInventario(maquinaId)
+function DadosJogador:_PublicarInventario(maquinaId, configuracao)
 	local quantidade = self:ObterQuantidade(maquinaId)
-	local modificacoes = self:ObterModificacoesInventario(maquinaId)
-	self:_PublicarAtributoProgresso("ConfiguracaoInventario_" .. maquinaId, PersonalizacaoMaquina.new(modificacoes):Codificar())
+	configuracao = configuracao or PersonalizacaoMaquina.new(self:ObterModificacoesInventario(maquinaId)):Codificar()
+	self:_PublicarAtributoProgresso("ConfiguracaoInventario_" .. maquinaId, configuracao)
 	self:_PublicarAtributoProgresso("Inventario_" .. maquinaId, quantidade)
 end
 
@@ -553,9 +554,9 @@ end
 
 -- Grava a string decimal no perfil e no atributo Dinheiro, fazendo o HUD acompanhar a mudanca. As validacoes
 -- pertencem a operacao que calculou esse novo saldo.
-function DadosJogador:_DefinirSaldo(saldo)
+function DadosJogador:_DefinirSaldo(saldo, recebido)
 	local anterior=self:ObterSaldo()
-	local ganho=InteiroGrande.eValido(anterior) and InteiroGrande.subtrair(saldo,anterior)
+	local ganho=recebido or (InteiroGrande.eValido(anterior) and InteiroGrande.subtrair(saldo,anterior))
 	if ganho and ganho~="0" then self._recebido=InteiroGrande.somar(self._recebido,ganho); self._verificarAutoBlueprintDinheiro = true end
 	self._perfil.Data.Dinheiro = saldo
 	self:RegistrarRecorde("Dinheiro", saldo)
@@ -615,6 +616,9 @@ function DadosJogador:ComprarMaquina(maquinaId)
 	if item.Receita then return false, "Esta peça é obtida por craft." end
 	if item.Obtencao == "Ascensão" then return false, "Esta peça é obtida por Ascensão." end
 	if not self:EstaAtivo() then return false, "Dados ainda nao estao disponiveis." end
+	if not DisponibilidadeLoja(item, self._perfil.Data.Ascensoes) then
+		return false, "Peça indisponível na loja neste estágio de Ascensão."
+	end
 	if not InteiroGrande.eValido(self:ObterSaldo()) then return false, "Saldo invalido." end
 	if type(self._perfil.Data.Inventory) ~= "table" then return false, "Inventario invalido." end
 	local quantidade = self:ObterQuantidade(maquinaId)
@@ -672,7 +676,7 @@ function DadosJogador:VenderMaquina(maquinaId, configuracaoEsperada)
 	self:_GravarVariantes(maquinaId, variantes)
 	self:_DefinirQuantidade(maquinaId, quantidade - 1)
 	self:_DefinirSaldo(novoSaldo)
-	return true, "Peca vendida por $" .. AbreviarInteiro(item.Preco, false, self._jogador:GetAttribute("NotacaoNumerica")) .. "."
+	return true, "Peca vendida por $" .. AbreviarInteiro(item.Preco, false, self._jogador:GetAttribute("NotacaoNumerica"), self._jogador) .. "."
 end
 
 function DadosJogador:FabricarMaquina(maquinaId, ciclo, estoqueEsperado)
@@ -787,7 +791,7 @@ function DadosJogador:RegistrarColocacao(registro, emLote)
 end
 
 -- Uma recusa de compra pula a unidade; uma excecao interna ainda restaura o perfil antes de responder.
-function DadosJogador:RegistrarColocacoes(registros)
+function DadosJogador:RegistrarColocacoes(registros, troca)
 	if not self:EstaAtivo() or type(registros) ~= "table" then
 		return false, "Dados ainda nao estao disponiveis."
 	end
@@ -808,6 +812,7 @@ function DadosJogador:RegistrarColocacoes(registros)
 	then
 		return false, "Inventario ou construcoes invalidos."
 	end
+	if troca then return self:_RegistrarTrocaBlueprint(registros, troca) end
 	local anterior = {
 		Dinheiro = dados.Dinheiro,
 		Inventory = table.clone(dados.Inventory),
@@ -967,7 +972,7 @@ function DadosJogador:VenderConstrucoes(construcoes)
 	for _, indice in indices do table.remove(registros, indice) end
 	self:_DefinirSaldo(novoSaldo)
 	self:PublicarResumoPlot()
-	return true, "Pecas vendidas por $" .. AbreviarInteiro(total, false, self._jogador:GetAttribute("NotacaoNumerica")) .. "."
+	return true, "Pecas vendidas por $" .. AbreviarInteiro(total, false, self._jogador:GetAttribute("NotacaoNumerica"), self._jogador) .. "."
 end
 
 --- Retorna a instância do jogador associada a este controlador de dados.
@@ -1160,8 +1165,10 @@ end
 --- 1. Quantas peças da plot serão reaproveitadas;
 --- 2. Quais registros da plot não serão usados e podem ser vendidos (e quanto valem);
 --- 3. Quanto custa comprar na loja as peças que ainda faltam após usar estoque + plot.
-function DadosJogador:AvaliarLiquidezBlueprint(pecasBlueprint)
+function DadosJogador:AvaliarLiquidezBlueprint(pecasBlueprint, semPlot)
 if not self:EstaAtivo() or type(pecasBlueprint) ~= "table" then return nil end
+local saldoAtual = self:ObterSaldo()
+if not InteiroGrande.eValido(saldoAtual) then return nil end
 local necessarias = {}
 local custoBruto = "0"
 for _, item in pecasBlueprint do
@@ -1186,7 +1193,7 @@ local registrosParaRecolher = {}
 local registrosVendaveisNaoUsados = {}
 local valorVendaNaoUsadas = "0"
 
-for _, reg in self._perfil.Data.MaquinasColocadas or {} do
+for _, reg in if semPlot then {} else self._perfil.Data.MaquinasColocadas or {} do
 local id = type(reg) == "table" and reg.MaquinaId
 local cat = id and CatalogoMaquinas[id]
 if cat then
@@ -1207,29 +1214,30 @@ end
 end
 end
 
-local custoFaltante = "0"
+local custoFaltante, faltamPermanentes = "0", false
 for id, qtd in necessarias do
 local cat = CatalogoMaquinas[id]
 local noEstoque = self:ObterQuantidade(id) or 0
 local reaproveitadas = naPlotUsadas[id] or 0
 local comprar = math.max(0, qtd - noEstoque - reaproveitadas)
-if comprar > 0 and cat and not cat.Renascimento and not cat.Receita and cat.Obtencao ~= "Ascensão" and InteiroGrande.eValido(cat.Preco) then
+if comprar > 0 then
+if not DisponibilidadeLoja(cat, self._perfil.Data.Ascensoes) or not InteiroGrande.eValido(cat.Preco) then
+faltamPermanentes = true
+else
 local subtotal = InteiroGrande.multiplicar(cat.Preco, tostring(comprar))
 custoFaltante = InteiroGrande.somar(custoFaltante, subtotal)
 end
 end
+end
 
-local saldoAtual = self:ObterSaldo()
-local patrimonioDisponivel = if InteiroGrande.eValido(saldoAtual)
-then InteiroGrande.somar(saldoAtual, valorVendaNaoUsadas)
-else "0"
+local patrimonioDisponivel = InteiroGrande.somar(saldoAtual, valorVendaNaoUsadas)
 
 return {
 CustoBruto = custoBruto,
 CustoFaltante = custoFaltante,
 ValorVendaNaoUsadas = valorVendaNaoUsadas,
 PatrimonioDisponivel = patrimonioDisponivel,
-PodePagarTudo = not InteiroGrande.menor(patrimonioDisponivel, custoFaltante),
+PodePagarTudo = not faltamPermanentes and not InteiroGrande.menor(patrimonioDisponivel, custoFaltante),
 PrecisaVenderPlot = InteiroGrande.menor(saldoAtual, custoFaltante),
 RegistrosParaRecolher = registrosParaRecolher,
 RegistrosVendaveisNaoUsados = registrosVendaveisNaoUsados,
@@ -1238,7 +1246,7 @@ end
 
 --- Executa de forma transacional na plot inteira:
 --- recolhe as peças reaproveitadas/permanentes para o estoque e vende as peças não usadas para somar ao saldo.
-function DadosJogador:LiquidarPlotParaBlueprint(devolucoes, registrosParaVender)
+local function liquidarPlotParaBlueprint(self, devolucoes, registrosParaVender)
 if not self:EstaAtivo() then return false, "Dados indisponíveis." end
 local dados = self._perfil.Data
 local colocadas = dados.MaquinasColocadas
@@ -1269,6 +1277,9 @@ Devolvidas = 0,
 porTipo[reg.MaquinaId] = tipo
 end
 tipo.Devolvidas += 1
+if not quantidadeValida(tipo.Quantidade + tipo.Devolvidas) then
+return false, "Estoque cheio para recolher uma das peças da plot."
+end
 local okMod, mods = pcall(function()
 return PersonalizacaoMaquina.new(dev.Modificacoes or reg.Modificacoes):ObterDados()
 end)
@@ -1304,8 +1315,46 @@ if totalVenda ~= "0" then
 self:_DefinirSaldo(InteiroGrande.somar(self:ObterSaldo(), totalVenda))
 end
 
-self:PublicarResumoPlot()
 return true, totalVenda
+end
+
+function DadosJogador:_RegistrarTrocaBlueprint(registros, troca)
+	local dados = self._perfil.Data
+	local preparado = {
+		Inventory = table.clone(dados.Inventory),
+		InventarioPersonalizado = table.clone(dados.InventarioPersonalizado or {}),
+		MaquinasColocadas = table.clone(dados.MaquinasColocadas),
+		Dinheiro = dados.Dinheiro,
+		Ascensoes = dados.Ascensoes,
+	}
+	-- Preparar em cópias mantém os registros antigos ligados aos modelos até todas as peças serem aceitas.
+	local ensaio = DadosJogador.new(self._jogador, {Data=preparado, IsActive=function() return self:EstaAtivo() end})
+	local alterados, configuracoes = {}, {}
+	function ensaio:_PublicarInventario(maquinaId) alterados[maquinaId] = true end
+	function ensaio:_DefinirSaldo(saldo) preparado.Dinheiro = saldo end
+	local executou, ok, valorVenda = pcall(function()
+		local liquidou, saldoVendas = liquidarPlotParaBlueprint(ensaio, troca.Devolucoes, troca.Vendas)
+		if not liquidou then return false, saldoVendas end
+		for _, registro in registros do
+			local colocou, mensagem = ensaio:RegistrarColocacao(registro, true)
+			if not colocou then return false, mensagem end
+		end
+		for maquinaId in alterados do
+			configuracoes[maquinaId] = PersonalizacaoMaquina.new(ensaio:ObterModificacoesInventario(maquinaId)):Codificar()
+		end
+		return true, saldoVendas
+	end)
+	if not executou then return false, "Não foi possível preparar a substituição da plot." end
+	if not ok then return false, valorVenda end
+
+	dados.Inventory = preparado.Inventory
+	dados.InventarioPersonalizado = preparado.InventarioPersonalizado
+	dados.MaquinasColocadas = preparado.MaquinasColocadas
+	self:RegistrarRecorde("Dinheiro", InteiroGrande.somar(self:ObterSaldo(), valorVenda))
+	self:_DefinirSaldo(preparado.Dinheiro, valorVenda)
+	for maquinaId, configuracao in configuracoes do self:_PublicarInventario(maquinaId, configuracao) end
+	self:PublicarResumoPlot()
+	return true, string.format("%d de %d pecas colocadas.", #registros, #registros), registros
 end
 
 function DadosJogador:ConfigurarAutoBlueprint(id, opcoes)
@@ -1370,7 +1419,7 @@ alvo.AutoDinheiro = opcoes.AutoDinheiro
 alvo.ModoAutoDinheiro = "Valor"
 local avaliacao = self:AvaliarLiquidezBlueprint(alvo.Pecas)
 local patrimonio = avaliacao and avaliacao.PatrimonioDisponivel or self:ObterSaldo()
-if InteiroGrande.eValido(patrimonio) and not InteiroGrande.menor(patrimonio, opcoes.AutoDinheiro) then
+if avaliacao and avaliacao.PodePagarTudo and not InteiroGrande.menor(patrimonio, opcoes.AutoDinheiro) then
 dados.BlueprintsExecutadosCiclo[id] = true
 msgExtra = "Meta salva! Como seu patrimônio atual já atingiu esse valor, ela disparará no próximo ciclo."
 else
@@ -1408,13 +1457,8 @@ local modo = bp.ModoAutoDinheiro
 local meta = if modo == "Custo" then self:CalcularCustoBlueprint(bp) else bp.AutoDinheiro
 if type(meta) == "string" and InteiroGrande.eValido(meta) and meta ~= "0" then
 local avaliacao = self:AvaliarLiquidezBlueprint(bp.Pecas)
-local atingiu = false
-if modo == "Custo" and avaliacao then
-atingiu = avaliacao.PodePagarTudo
-else
-local patrimonio = avaliacao and avaliacao.PatrimonioDisponivel or saldo
-atingiu = not InteiroGrande.menor(patrimonio, meta) and (not avaliacao or avaliacao.PodePagarTudo)
-end
+local atingiu = avaliacao and avaliacao.PodePagarTudo
+	and (modo == "Custo" or not InteiroGrande.menor(avaliacao.PatrimonioDisponivel, meta))
 if atingiu then
 table.insert(idsAtingidos, bp.Id)
 if not escolhida or InteiroGrande.menor(metaEscolhida, meta) then

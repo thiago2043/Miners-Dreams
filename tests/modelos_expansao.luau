@@ -8,6 +8,8 @@ local carregar = require("./suporte/carregador")({Instance=r.Instance, Vector3=r
 	Color3=r.Color3, Enum=r.Enum, typeof=r.typeof}, {})
 local catalogo = carregar("src/shared/CatalogoMaquinas")
 local Inteiro = carregar("src/shared/InteiroGrande")
+local Geometria = carregar("src/shared/GeometriaColocacao")
+local dimensoes = carregar("src/shared/DimensoesMaquinasV5")
 local Maquina = carregar("src/server/Maquinas/Maquina")
 local Minerio = carregar("src/server/Minerio")
 local pasta = "modelos/expansao"
@@ -100,6 +102,10 @@ for origem, grupos in defs do
 			local h = alturaVisual + (variacoes[id] or 0)*grade
 			local arquivo = pasta.."/assets/"..origem.."/"..id..".rbxm"
 			local item = assert(catalogo[id],id)
+			if dimensoes[id] then
+				w, h, d = table.unpack(item.Blocos)
+				w, h, d = w*grade, h*grade, d*grade
+			end
 			assert(not categorias[id] and projeto.tree.ReplicatedStorage.ModelosMaquinas[id]["$path"]==arquivo,id)
 			assert(tipos[item.Componentes[#item.Componentes].Tipo]==categoria,id)
 			if origem=="Loja" then
@@ -109,12 +115,14 @@ for origem, grupos in defs do
 			end
 			categorias[id] = categoria
 			local m = r.deserializeModel(fs.readFile(arquivo))[1]
+			alturaVisual *= m:GetAttribute("EscalaUniforme") or 1
 			assert(m.Name==id and m.PrimaryPart,id)
 			assert(grupo[id].HitboxConstrucao.Size==m.HitboxConstrucao.Size,id)
-			assert(r.Vector3.new(table.unpack(item.Blocos))*grade==m.HitboxConstrucao.Size,id)
+			local poseCaixa, tamanhoCaixa = Geometria.CaixaDeConstrucao(m)
+			assert(r.Vector3.new(table.unpack(item.Blocos))*grade==tamanhoCaixa,id)
 			assert(m:GetAttribute("SomenteModelagem")==false and m:GetAttribute("OrigemProposta")==origem,id)
-			assert(m:GetAttribute("GradeStuds")==grade and m.HitboxConstrucao.Size==r.Vector3.new(w,h,d),id)
-			assert(igual(m.HitboxConstrucao.CFrame.Position.Y,h/2) and not m.HitboxConstrucao.CanCollide,id)
+			assert(m:GetAttribute("GradeStuds")==grade and tamanhoCaixa==r.Vector3.new(w,h,d),id)
+			assert(igual(poseCaixa.Position.Y,h/2) and not m.HitboxConstrucao.CanCollide,id)
 			local topo, partes = 0,{}
 			for _, p in m:GetDescendants() do
 				if not p:IsA("BasePart") or p.Transparency==1 then continue end
@@ -132,12 +140,17 @@ for origem, grupos in defs do
 				local marca = m.IndicadorSaida
 				local pos = marca.CFrame.Position
 				local saida = (m.PrimaryPart.CFrame*m.PrimaryPart.SaidaMinerio.CFrame).Position
-				assert(igual(pos.X,0) and igual(saida.X,0) and igual(saida.Z,pos.Z),id)
-				assert(saida.Y<pos.Y and marca.Transparency>.5 and not marca.CanCollide,id)
-				assert(igual((pos.Z-d/2)/grade,def[8]) and naGrade(pos.Z-d/2-grade/2),id)
+				assert(igual(pos.X,0) and igual(saida.X,0) and marca.Transparency>.5 and not marca.CanCollide,id)
+				assert(igual(saida.Z,pos.Z) and saida.Y<pos.Y,id)
+				local avanco = saida.Z-poseCaixa.Z-d/2
+				if dimensoes[id] then
+					assert(avanco>0 and igual(avanco/grade,m:GetAttribute("AvancoSaidaBlocos")),id)
+				else
+					assert(igual(avanco/grade,def[8]) and naGrade(avanco-grade/2),id)
+				end
 				if def[9] then
 					local base = m:GetAttribute("BaseBroca")
-					assert(igual(base.Z,d/2) and pos.Y<base.Y and m:FindFirstChild("LaminaDaBroca"),id)
+					assert(igual(base.Z-poseCaixa.Z,d/2) and pos.Y<base.Y and m:FindFirstChild("LaminaDaBroca"),id)
 				end
 			else
 				local forno = categoria=="Fornalhas"
@@ -150,7 +163,7 @@ for origem, grupos in defs do
 				assert(correia.CanCollide and correia.Size.X==largura*grade,id)
 				assert(naGrade(x-correia.Size.X/2) and naGrade(x+correia.Size.X/2),id)
 				assert(igual(superficie,1.25*grade/4+nivel*grade),id)
-				assert(igual(pos.Z-correia.Size.Z/2,-d/2),id)
+				assert(igual(pos.Z-poseCaixa.Z-correia.Size.Z/2,-d/2),id)
 				if forno then
 					assert(correia.Size.Z==grade*2 and m.SensorEntrada.Size.Z==grade*2,id)
 					assert(m.SensorEntrada.CFrame.Position.X==pos.X,id)

@@ -308,7 +308,7 @@
     "blocos": [
       3,
       3,
-      3
+      2
     ],
     "categoria": "Fornalhas",
     "codigo": "LIF04",
@@ -343,9 +343,9 @@
     "ancoraSeguinte": "Estação de penumbra",
     "arquivo": "modelos/loja-intermediaria/assets/LojaIntermediariaM04.rbxm",
     "blocos": [
-      4,
-      4,
-      4
+      3,
+      3,
+      3
     ],
     "categoria": "Mineradoras",
     "codigo": "LIM04",
@@ -476,7 +476,7 @@
     "blocos": [
       4,
       5,
-      4
+      3
     ],
     "categoria": "Fornalhas",
     "codigo": "LIF06",
@@ -551,8 +551,8 @@
     "ancoraSeguinte": "RS04 Câmara de forja invertida",
     "arquivo": "modelos/loja-intermediaria/assets/LojaIntermediariaM06.rbxm",
     "blocos": [
-      5,
-      4,
+      3,
+      3,
       4
     ],
     "categoria": "Mineradoras",
@@ -719,8 +719,8 @@
     "ancoraSeguinte": "RS04 Câmara de forja invertida",
     "arquivo": "modelos/loja-intermediaria/assets/LojaIntermediariaM08.rbxm",
     "blocos": [
-      6,
-      4,
+      5,
+      3,
       5
     ],
     "categoria": "Mineradoras",
@@ -738,7 +738,7 @@
     "blocos": [
       5,
       5,
-      4
+      3
     ],
     "categoria": "Fornalhas",
     "codigo": "LIF09",
@@ -907,9 +907,9 @@
     "ancoraSeguinte": "RS05 Portal do último limiar",
     "arquivo": "modelos/loja-intermediaria/assets/LojaIntermediariaM10.rbxm",
     "blocos": [
-      6,
       5,
-      5
+      4,
+      4
     ],
     "categoria": "Mineradoras",
     "codigo": "LIM10",
@@ -1038,7 +1038,7 @@
     "ancoraSeguinte": "RS05 Portal do último limiar",
     "arquivo": "modelos/loja-intermediaria/assets/LojaIntermediariaF12.rbxm",
     "blocos": [
-      6,
+      4,
       5,
       5
     ],
@@ -1189,9 +1189,9 @@
     "ancoraSeguinte": "Portal de Van Allen",
     "arquivo": "modelos/loja-intermediaria/assets/LojaIntermediariaM13.rbxm",
     "blocos": [
-      7,
-      5,
-      6
+      6,
+      4,
+      5
     ],
     "categoria": "Mineradoras",
     "codigo": "LIM13",
@@ -1342,7 +1342,7 @@
     "blocos": [
       7,
       6,
-      6
+      5
     ],
     "categoria": "Fornalhas",
     "codigo": "LIF15",
@@ -1377,9 +1377,9 @@
     "ancoraSeguinte": "Portal de Van Allen",
     "arquivo": "modelos/loja-intermediaria/assets/LojaIntermediariaM15.rbxm",
     "blocos": [
-      8,
-      6,
-      7
+      7,
+      5,
+      6
     ],
     "categoria": "Mineradoras",
     "codigo": "LIM15",

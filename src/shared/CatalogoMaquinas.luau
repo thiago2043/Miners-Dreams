@@ -199,7 +199,10 @@ for _, premio in require(script.Parent.RecompensasRenascimento) do
 	catalogo[premio.Id] = item
 end
 
-local expansao = require(script.Parent.ExpansaoMaquinas)
+local interpretarPreco = require(script.Parent.InterpretarInteiro)
+local expansao = table.clone(require(script.Parent.ExpansaoMaquinas))
+local adicionais = require(script.Parent.MaquinasLojaAdicionais)
+table.move(adicionais, 1, #adicionais, #expansao + 1, expansao)
 local receitas = {}
 for _, peca in expansao do receitas[peca.Id] = peca.Receita end
 local function profundidade(receita)
@@ -213,21 +216,23 @@ local raridadesCraft = {"Forjada", "Composta", "Núcleo"}
 local finais = {CM10 = true, CF10 = true, CX30 = true}
 for _, peca in expansao do
 	local item
+	local preco = if peca.AntesDaAscensao or peca.AscensoesMinimas then assert(interpretarPreco(peca.Preco)) else peca.Preco
 	if peca.Tipo == "Soltador" then
-		item = mineradora("", peca.Preco, peca.Blocos, peca.Intervalo, peca.Valor)
+		item = mineradora("", preco, peca.Blocos, peca.Intervalo, peca.Valor)
 	elseif peca.Tipo == "Vendedor" then
-		item = fornalha("", peca.Preco, peca.Blocos, peca.Multiplicador)
+		item = fornalha("", preco, peca.Blocos, peca.Multiplicador)
 	else
-		item = modificador(peca.CodigoModificador, peca.Nome, peca.Preco, peca.Blocos, #peca.Faixas,
+		item = modificador(peca.CodigoModificador, peca.Nome, preco, peca.Blocos, #peca.Faixas,
 			peca.Multiplicador, peca.LimiteUsos, true)
 		item.Componentes[2].MultiplicadoresFaixas = peca.Faixas
 	end
 	item.Nome, item.CodigoVisual = peca.Nome, peca.Codigo
+	item.AntesDaAscensao, item.AscensoesMinimas = peca.AntesDaAscensao, peca.AscensoesMinimas
 	if peca.Receita then
 		item.Receita, item.Obtencao = peca.Receita, "Craft"
 		item.Raridade = if finais[peca.Codigo] then "Convergente" else raridadesCraft[profundidade(peca.Receita)]
 	else
-		local digitos = #peca.Preco
+		local digitos = #preco
 		item.Raridade = if digitos >= 111 then "Elite" elseif digitos >= 81 then "Superior"
 			elseif digitos >= 61 then "Singular" elseif digitos >= 46 then "Anômala" else "Exótica"
 	end
@@ -238,5 +243,15 @@ for id, variacao in require(script.Parent.AjustesAlturaV3) do
 	blocos[2] += variacao
 	assert(blocos[2] >= 1, "Altura inválida para " .. id)
 	catalogo[id].Blocos = blocos
+end
+for id, medidas in require(script.Parent.DimensoesMaquinasV5) do
+	local item = assert(catalogo[id], id)
+	for eixo, medida in medidas[1] do
+		assert(item.Blocos[eixo] == medida, "Dimensão anterior divergente: " .. id)
+	end
+	item.Blocos = medidas[2]
+end
+for id, medidas in require(script.Parent.DimensoesMineradorasV6) do
+	catalogo[id].Blocos = medidas[1]
 end
 return catalogo

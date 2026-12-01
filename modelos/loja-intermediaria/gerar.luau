@@ -8,6 +8,8 @@ local bloco = require("../../src/shared/Medidas").Bloco
 local formas = require("./formas")
 local series = require("./series")
 local precificar = require("./precos")
+local dimensoes = require("../../src/shared/DimensoesMaquinasV5")
+local redimensionar = require("../redimensionar_maquinas")
 local pasta = "modelos/loja-intermediaria"
 local categorias = {M = "Mineradoras", F = "Fornalhas", X = "Modificadores"}
 local contagens = {M = 0, F = 0, X = 0}
@@ -46,11 +48,13 @@ for n, serie in series do
 		modelo:SetAttribute("OrigemProposta", "Loja anterior à Ascensão")
 		modelo:SetAttribute("CodigoVisual", codigo)
 		modelo:SetAttribute("PrecoProposto", p.preco)
+		if dimensoes[id] then redimensionar.Aplicar(modelo, dimensoes[id]) end
+		local tamanho = modelo.HitboxConstrucao.Size / bloco
 		local arquivo = pasta .. "/assets/" .. id .. ".rbxm"
 		fs.writeFile(arquivo, r.serializeModel({modelo}))
 		local info = {
 			id = id, nome = def[2], codigo = codigo, categoria = categoria, arquivo = arquivo,
-			serie = n, blocos = {def[3], def[4], def[5]}, preco = p.preco, expoente = #p.preco - 1,
+			serie = n, blocos = {tamanho.X, tamanho.Z, tamanho.Y}, preco = p.preco, expoente = #p.preco - 1,
 			ancoraAnterior = p.anterior, ancoraSeguinte = p.seguinte,
 			etapas = modelo:GetAttribute("Etapas"), largura = modelo:GetAttribute("LarguraCorreiaBlocos"),
 			nivel = if tipo == "X" then def[9] else nil,

@@ -33,11 +33,11 @@ for _, grupo in grupos do
 		if grupo[i].Preco == grupo[i - 1].Preco then assert(grupo[i].Raridade == grupo[i - 1].Raridade) end
 	end
 end
-for nome, esperado in {["Exótica"]=18, ["Anômala"]=11, Singular=7, Superior=8, Elite=6,
+for nome, esperado in {["Exótica"]=18, ["Anômala"]=11, Singular=12, Superior=16, Elite=173,
 	Despertar=6, ["Avanço"]=10, Apogeu=15, ["Domínio"]=15, Meridiano=14,
 	Forjada=32, Composta=12, ["Núcleo"]=3, Convergente=3} do
 	assert(quantidades[nome] == esperado, nome .. " com contagem " .. tostring(quantidades[nome]))
 end
 local Personalizacao = carregar("src/shared/PersonalizacaoMaquina")
 assert(Personalizacao.new():ObterDefinicao(catalogo.MineradoraGalactica).Raridade=="Mítico")
-print("RARIDADES_OK", "14 níveis novos em 160 peças; estilos, ordem e contagens conferidos")
+print("RARIDADES_OK", "estilos, ordem e contagens conferidos")

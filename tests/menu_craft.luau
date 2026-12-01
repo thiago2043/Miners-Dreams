@@ -1,6 +1,8 @@
 local r = require("@lune/roblox")
 local ui = require("./suporte/interface")
 local ignorados = {}
+local premio = 0
+ignorados["src/client/SonsJogo"] = {Tocar=function(nome) if nome=="Premio" then premio+=1 end end}
 for _, nome in {"PainelPecas", "PainelBlueprints", "PainelConfiguracoes", "PainelUpgrades",
 	"PainelClassificacao", "PainelTutorial", "PainelAdministracao", "PainelHistoricoCopia", "Confirmacao",
 	"PainelPrestigio", "PainelMoedas", "PreviaConstrucao", "GradeTerreno", "SetasTransporte", "SelecaoPecas"} do
@@ -20,7 +22,8 @@ local carregar = require("./suporte/carregador")({Instance={new=novo}, Enum=r.En
 	Vector2=r.Vector2, Vector3=r.Vector3, CFrame=r.CFrame, Color3=r.Color3,
 	ColorSequence=r.ColorSequence, ColorSequenceKeypoint=r.ColorSequenceKeypoint,
 	UDim=r.UDim, UDim2=r.UDim2, typeof=function(v) return if type(v)=="table" and v.ClassName then "Instance" else typeof(v) end},
-	{ContextActionService={}, GuiService={}, UserInputService={GetFocusedTextBox=function() return nil end, IsKeyDown=function() return false end}}, ignorados)
+	{ContextActionService={}, GuiService={}, LocalizationService={RobloxLocaleId="pt-br"}, RunService={IsClient=function() return false end},
+		UserInputService={GetFocusedTextBox=function() return nil end, IsKeyDown=function() return false end}}, ignorados)
 local Navegacao = carregar("src/client/NavegacaoEstados")
 local Controlador = carregar("src/client/ControladorConstrucao")
 local Interface = carregar("src/client/InterfaceJogo")
@@ -72,9 +75,9 @@ atributos.Reencarnacoes = 6
 painel:Atualizar()
 assert(painel._fabricar:EstaDisponivel())
 painel._fabricar:ObterInstancia().Activated:Fire()
-assert(chamadas==0 and confirmar)
+assert(chamadas==0 and confirmar and premio==0)
 confirmar()
-assert(chamadas==1 and painel._resposta.Text=="Peça fabricada.")
+assert(chamadas==1 and premio==1 and painel._resposta.Text=="Peça fabricada.")
 for _, tipo in {r.Enum.UserInputType.MouseButton1, r.Enum.UserInputType.MouseButton3} do
 	c:ProcessarEntrada({UserInputType=tipo, KeyCode=r.Enum.KeyCode.Unknown}, false)
 	assert(nav:Atual()=="Craft" and not c._modoSelecao and not c._previa)
@@ -86,10 +89,10 @@ assert(nav:Atual()==nil)
 blueprint.Activated:Fire(); assert(nav:Atual()=="Blueprints")
 craft.Activated:Fire(); assert(nav:Atual()=="Craft")
 botoes.Tutorial:ObterInstancia().MouseEnter:Fire()
-assert(interface._dicaAba.Position.Y.Offset==-99)
+assert(interface._dicaAba.Position.Y.Offset==-132)
 atributos.Administrador=true
 botoes.Tutorial:ObterInstancia().SelectionGained:Fire()
-assert(interface._dicaAba.Position.Y.Offset==-132)
+assert(interface._dicaAba.Position.Y.Offset==-165)
 painel:Destruir(); nav:Destruir()
 for _, botao in botoes do botao:Destruir() end
 print("MENU_CRAFT_OK: atalhos, 50 receitas, navegação entre ingredientes, confirmação e resposta; GUI simulada.")

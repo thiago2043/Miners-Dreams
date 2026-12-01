@@ -9,6 +9,8 @@ C.Opcoes={
 {Id="TamanhoValores",Nome="Texto dos valores",Valores={12,16,20,24},Passo=1,Padrao=16},
 {Id="AnimarVendaMinerios",Nome="Animação de venda",Valores={true,false},Padrao=true},
 {Id="EfeitosMaquinas",Nome="Efeitos das máquinas",Valores={"Completo","Reduzido","Oculto"},Padrao="Completo"},
+{Id="VolumeEfeitos",Nome="Volume dos efeitos sonoros",Valores={0,1},Passo=.05,Padrao=.65,Percentual=true},
+{Id="VolumeInterface",Nome="Volume da interface",Valores={0,1},Passo=.05,Padrao=.6,Percentual=true},
 {Id="MineriosOutrasPlots",Nome="Minérios de outras plots",Valores={true,false},Padrao=true},
 {Id="TransparenciaPrevia",Nome="Transparência da prévia",Valores={.1,.3,.55,.8,.95},Passo=.01,Padrao=.55,Percentual=true},
 {Id="TransparenciaForaAltura",Nome="Transparência fora da altura",Valores={0,.8,.95},Passo=.01,Padrao=.8,Percentual=true},

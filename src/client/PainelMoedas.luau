@@ -129,12 +129,12 @@ function PainelMoedas:AtualizarDinheiro(dinheiro)
 	self._dica:Atualizar()
 end
 
-function PainelMoedas:AtualizarRecebimentos(total)
+function PainelMoedas:AtualizarRecebimentos(total, donoCoop)
 	if self._destruido or not Inteiro.eValido(total) then return end
-	local ganho=self._totalRecebido and Inteiro.subtrair(total,self._totalRecebido)
-	self._totalRecebido=total
+	local ganho = self._donoCoop == donoCoop and self._totalRecebido and Inteiro.subtrair(total, self._totalRecebido)
+	self._totalRecebido, self._donoCoop = total, donoCoop
 	if not ganho or ganho=="0" then return end
-	local texto=Instance.new("TextLabel")
+local texto=Instance.new("TextLabel")
 	texto.Name,texto.Text="Recebimento","+$"..AbreviarInteiro(ganho)
 	texto.Size=UDim2.fromOffset(240,24)
 	texto.BackgroundTransparency,texto.TextColor3=1,Color3.fromRGB(69,255,139)

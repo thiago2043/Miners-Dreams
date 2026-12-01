@@ -8,6 +8,7 @@ junto ao GerenciadorJanelas (impedindo cliques em janelas cobertas por outras).
 
 local Botao = {}
 Botao.__index = Botao
+local Sons = require(script.Parent.SonsJogo)
 
 local gerenciadorJanelas = nil
 
@@ -57,6 +58,7 @@ local ger = obterGerenciador()
 if ger and ger.PodeInteragir and not ger.PodeInteragir(instancia) then
 return
 end
+Sons.Tocar("Clique")
 aoAtivar()
 end)
 

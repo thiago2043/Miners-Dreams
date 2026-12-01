@@ -288,7 +288,7 @@
     "blocos": [
       4,
       4,
-      3
+      2
     ],
     "categoria": "Fornalhas",
     "codigo": "LAF04",
@@ -359,9 +359,9 @@
     "arquivo": "modelos/loja-pos-ascensao/assets/LojaPosAscM05.rbxm",
     "ascensoesMinimas": 1,
     "blocos": [
-      5,
       4,
-      3
+      3,
+      2
     ],
     "categoria": "Mineradoras",
     "codigo": "LAM05",
@@ -626,9 +626,9 @@
     "arquivo": "modelos/loja-pos-ascensao/assets/LojaPosAscM08.rbxm",
     "ascensoesMinimas": 1,
     "blocos": [
-      5,
       4,
-      5
+      4,
+      4
     ],
     "categoria": "Mineradoras",
     "codigo": "LAM08",
@@ -642,7 +642,7 @@
     "arquivo": "modelos/loja-pos-ascensao/assets/LojaPosAscF08.rbxm",
     "ascensoesMinimas": 1,
     "blocos": [
-      5,
+      3,
       5,
       4
     ],
@@ -804,8 +804,8 @@
     "arquivo": "modelos/loja-pos-ascensao/assets/LojaPosAscM10.rbxm",
     "ascensoesMinimas": 1,
     "blocos": [
-      6,
       5,
+      4,
       4
     ],
     "categoria": "Mineradoras",
@@ -982,8 +982,8 @@
     "arquivo": "modelos/loja-pos-ascensao/assets/LojaPosAscM12.rbxm",
     "ascensoesMinimas": 1,
     "blocos": [
+      4,
       5,
-      6,
       5
     ],
     "categoria": "Mineradoras",
@@ -1000,7 +1000,7 @@
     "blocos": [
       6,
       5,
-      5
+      4
     ],
     "categoria": "Fornalhas",
     "codigo": "LAF12",
@@ -1249,9 +1249,9 @@
     "arquivo": "modelos/loja-pos-ascensao/assets/LojaPosAscM15.rbxm",
     "ascensoesMinimas": 1,
     "blocos": [
-      6,
-      6,
-      6
+      5,
+      5,
+      5
     ],
     "categoria": "Mineradoras",
     "codigo": "LAM15",
@@ -1354,7 +1354,7 @@
     "arquivo": "modelos/loja-pos-ascensao/assets/LojaPosAscF16.rbxm",
     "ascensoesMinimas": 1,
     "blocos": [
-      6,
+      4,
       6,
       6
     ],
@@ -1427,8 +1427,8 @@
     "arquivo": "modelos/loja-pos-ascensao/assets/LojaPosAscM17.rbxm",
     "ascensoesMinimas": 1,
     "blocos": [
-      7,
       6,
+      5,
       6
     ],
     "categoria": "Mineradoras",
@@ -1605,8 +1605,8 @@
     "arquivo": "modelos/loja-pos-ascensao/assets/LojaPosAscM19.rbxm",
     "ascensoesMinimas": 1,
     "blocos": [
-      7,
-      7,
+      6,
+      6,
       6
     ],
     "categoria": "Mineradoras",
@@ -1623,7 +1623,7 @@
     "blocos": [
       7,
       6,
-      6
+      5
     ],
     "categoria": "Fornalhas",
     "codigo": "LAF19",

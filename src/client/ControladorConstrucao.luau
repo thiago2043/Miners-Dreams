@@ -20,6 +20,7 @@ local RotacaoConstrucao = require(ReplicatedStorage.Shared.RotacaoConstrucao)
 local ElevadorVertical = require(ReplicatedStorage.Shared.ElevadorVertical)
 local RotacaoArraste = require(script.Parent.RotacaoArraste)
 local NavegacaoEstados = require(script.Parent.NavegacaoEstados)
+local Sons = require(script.Parent.SonsJogo)
 local passoGrade = Geometria.Passo
 local alcance = 500
 local tolerancia = Geometria.Tolerancia
@@ -601,6 +602,7 @@ function ControladorConstrucao:ConfirmarColocacao()
 	end
 
 	if not livre then
+		Sons.Tocar("Recusa")
 		warn("Nao ha espaco livre nessa altura do terreno.")
 		if not administrativo and self.AoColocarTutorial then self.AoColocarTutorial(nil, "Esse espaço está ocupado. Encaixe a prévia em uma área livre.") end
 		return
@@ -656,6 +658,17 @@ function ControladorConstrucao:ConfirmarColocacao()
 	-- A resposta pode chegar depois de Q ou de trocar a peca; ela nao deve operar sobre outra previa.
 	if self._previa ~= previa then return end
 
+	if comunicou and sucesso == true and type(mensagem) == "string" then
+local qtdSom = if arraste and #arraste.Alvos > 1 then #arraste.Alvos
+elseif alvosGrupo and #alvosGrupo > 1 then #alvosGrupo
+else 1
+local defSom = CatalogoMaquinas[alvo.maquinaId]
+local bSom = defSom and defSom.Blocos
+local volSom = if bSom then (bSom[1] * bSom[2] * bSom[3]) else 4
+Sons.TocarEncaixe(volSom, qtdSom)
+else
+Sons.Tocar("Recusa")
+end
 	if not comunicou then
 		warn("Nao foi possivel confirmar a colocacao.")
 		if not administrativo and self.AoColocarTutorial then self.AoColocarTutorial(nil, "Não foi possível confirmar. Tente colocar de novo.") end
@@ -1249,6 +1262,7 @@ local idSubstituir = self._idBlueprintEmSubstituicao
 		self._resultadoBlueprint = { Sucesso = sucesso, Mensagem = mensagem }
 	end
 	local salvou = self._resultadoBlueprint.Sucesso
+	Sons.Tocar(if salvou then "Copiar" else "Recusa")
 	self.Navegacao:Fechar("CriacaoBlueprint")
 	return salvou
 end
@@ -1612,7 +1626,8 @@ function ControladorConstrucao:IniciarCopiaGrupo(ancora, somenteAncora)
 	end
 self.Navegacao:Voltar()
   if not comunicou then warn("Nao foi possivel copiar as pecas."); return false end
-  if not sucesso then warn(mensagem); return false end
+  if not sucesso then Sons.Tocar("Recusa"); warn(mensagem); return false end
+  Sons.Tocar("Copiar")
   self:_RegistrarHistoricoCopia(resposta)
   return self:_IniciarPreviaCopiaGrupo(resposta, nil, #modelos)
 end
@@ -1684,8 +1699,8 @@ function ControladorConstrucao:CopiarParaAreaTransferencia()
     warn(if comunicou and type(mensagem) == "string" then mensagem else "Nao foi possivel copiar para a area de transferencia.")
     return false
   end
-  self:_RegistrarHistoricoCopia(resposta)
-  print(string.format("Copiado para a area de transferencia (%d peca(s)).", #modelos))
+  Sons.Tocar("Copiar")
+  
   return true
 end
 
@@ -1708,6 +1723,8 @@ function ControladorConstrucao:Desfazer()
   end)
   self._colocando = false
   if self._destruido then return false end
+  Sons.Tocar(if comunicou and sucesso == true then "Desfazer" else "Recusa")
+  Sons.Tocar(if comunicou and sucesso == true then "Refazer" else "Recusa")
   if comunicou and type(mensagem) == "string" then
     if sucesso then print(mensagem) else warn(mensagem) end
   end
@@ -1775,6 +1792,7 @@ function ControladorConstrucao:ConfirmarRecolhimento()
 	self._colocando = false
 	if self._destaqueSelecao ~= destaque then return end
 
+	Sons.Tocar(if comunicou and sucesso == true and type(mensagem) == "string" then "Retirada" else "Recusa")
 	if not comunicou then
 		warn("Nao foi possivel confirmar o recolhimento.")
 	elseif type(sucesso) ~= "boolean" or type(mensagem) ~= "string" then
@@ -1797,6 +1815,9 @@ function ControladorConstrucao:RecolherTudoPlot()
 	self._colocando=true
 	local comunicou,sucesso,mensagem=pcall(function() return self._redeConstrucao:fetch("RecolherTudo") end)
 	self._colocando=false
+	if not self._destruido then
+		if comunicou and sucesso == true and type(mensagem) == "string" then Sons.TocarRetirada(true) else Sons.Tocar("Recusa") end
+	end
 	if not comunicou or type(sucesso)~="boolean" or type(mensagem)~="string" then return false,"Não foi possível recolher a plot. Tente novamente." end
 	return sucesso,mensagem
 end
@@ -1836,6 +1857,7 @@ function ControladorConstrucao:_VenderPecas(maquinas)
 	self._colocando = false
 	if self._destaqueSelecao ~= destaque then return false end
 
+	Sons.Tocar(if comunicou and sucesso == true and type(mensagem) == "string" then "Venda" else "Recusa")
 	if not comunicou then
 		warn("Nao foi possivel confirmar a venda.")
 	elseif type(sucesso) ~= "boolean" or type(mensagem) ~= "string" then
@@ -2610,7 +2632,7 @@ if self._destruido or self._colocando or self._arrasteColocacao then return end
   if self._travamentoAltura ~= nil then
     self._travamentoAltura = nil
     self:_AtualizarTransparenciaAltura()
-    print("Altura liberada.")
+    Sons.TocarAltura(false); print("Altura liberada.")
   elseif self._previa and self._ultimoEncaixe ~= nil and self._alvoColocacao then
 		local camera = workspace.CurrentCamera
 		if not camera then
@@ -2639,6 +2661,7 @@ self._travamentoAltura = {
     }
     self:_AtualizarTransparenciaAltura()
 
+    Sons.TocarAltura(true)
     print(
       "Altura travada em "
         .. self._travamentoAltura.altura
@@ -2932,7 +2955,9 @@ function ControladorConstrucao:_AtualizarSaidaElevador(origem, deltaTime)
 		else math.round((ponteiro - etapa.Ponteiro):Dot(projecao) / projecao:Dot(projecao))
 	desnivel = math.clamp(desnivel, -etapa.Abaixo, etapa.Acima)
 	if desnivel == 0 then desnivel = math.sign(etapa.Desnivel) end
+	local anteriorDesnivel = etapa.Desnivel
 	etapa.Desnivel = desnivel
+	if anteriorDesnivel ~= nil and desnivel ~= anteriorDesnivel then Sons.TocarAltura(desnivel > anteriorDesnivel) end
 	local config = etapa.Config
 	config.Altura = math.abs(desnivel) + 1
 	config.Sentido = if desnivel > 0 then "subir" else "descer"
@@ -2988,6 +3013,7 @@ function ControladorConstrucao:Girar(eixo)
 		if eixo == "Y" then
 			local config = self._etapaElevador.Config
 			config.Saida = ElevadorVertical.ProximaFace(config.Saida)
+			Sons.Tocar("Girar")
 			self:_AtualizarSaidaElevador(Geometria.Origem(self._piso), 0)
 		end
 		return
@@ -3000,10 +3026,12 @@ local base, anguloAtual = RotacaoConstrucao.DecomporEsteira(self._rotacao, defin
 if eixo == "Y" then
 base = CFrame.Angles(0, angulo, 0) * base
 self._rotacao = assert(RotacaoConstrucao.ValidarNaGrade(base * CFrame.Angles(anguloAtual, 0, 0), definicao))
+Sons.Tocar("Girar")
 elseif eixo == "X" and permitirInclinar then
 local indice = math.round(anguloAtual / (math.pi / 4))
 local proximo = if indice == 0 then 1 elseif indice == 1 then -1 else 0
 self._rotacao = assert(RotacaoConstrucao.ValidarNaGrade(base * CFrame.Angles(proximo * (math.pi / 4), 0, 0), definicao))
+Sons.Tocar("Inclinar")
 end
 return
 end
@@ -3015,6 +3043,7 @@ elseif eixo == "Z" then
 self._rotacao = CFrame.Angles(0, 0, angulo) * self._rotacao
 end
 self._rotacao = assert(RotacaoConstrucao.ValidarNaGrade(self._rotacao,definicao))
+Sons.Tocar("Girar")
 end
 
 local _atualizarBaseCtrl = ControladorConstrucao.Atualizar

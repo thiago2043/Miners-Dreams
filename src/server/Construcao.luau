@@ -126,7 +126,7 @@ function Construcao.LimparVisitanteCoop(jogador)
 	servico:LimparVisitanteCoop(jogador)
 end
 function Construcao.Sincronizar(jogador)
-	servico:Sincronizar(jogador)
+	servico:Sincronizar(jogador, true)
 end
 
 function Construcao.Administrar(jogador,pedido) return servico:Administrar(jogador,pedido) end

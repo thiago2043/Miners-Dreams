@@ -4,6 +4,7 @@ local serde = require("@lune/serde")
 local I = require("../../src/shared/InteiroGrande")
 local bloco = require("../../src/shared/Medidas").Bloco
 local series = require("./series")
+local dimensoes = require("../../src/shared/DimensoesMaquinasV5")
 local cotas, ancoras = require("./precos").Distribuir()
 local pasta = "modelos/loja-intermediaria"
 local itens = serde.decode("json", fs.readFile(pasta .. "/modelos.json"))
@@ -58,18 +59,26 @@ for _, item in itens do
 	formas[assinatura] = id
 	if item.categoria == "Mineradoras" then
 		local origem = m.PrimaryPart.CFrame * m.PrimaryPart.SaidaMinerio.CFrame
+		local zSaida = origem.Z - caixa.CFrame.Z
 		assert(perto(origem.X,0) and origem.Y > 1 and origem.Y < h, id)
-		assert(origem.Z > d/2 and naGrade(origem.Z-d/2-bloco/2) and origem.Z+d/2 < bloco*12, id)
+		assert(zSaida > d/2 and zSaida+d/2 < bloco*12, id)
+		if dimensoes[id] then
+			assert(perto((zSaida-d/2)/bloco,m:GetAttribute("AvancoSaidaBlocos")), id)
+		else
+			assert(naGrade(zSaida-d/2-bloco/2), id)
+		end
 		local perfil = series[item.serie].Pecas[indice][7]
 		if perfil == "helicoidal" or perfil == "palhetas" then
 			local flange, mancal, chassi = m.FlangeDaBroca, m.MancalDaBroca, m.ChassiDeTransmissao
-			local y = h*.53
-			local raiz = r.Vector3.new(0,y,d*(if perfil == "helicoidal" then .20 else .13))
-			local ponta = r.Vector3.new(0,y-(if perfil == "helicoidal" then .42 else .25),origem.Z)
-			local localRaiz = flange.CFrame:PointToObjectSpace(raiz)
 			assert(flange.Shape == r.Enum.PartType.Cylinder and flange.Transparency == 0 and not flange.CanCollide, id)
-			assert(perto(flange.CFrame.XVector:Dot((ponta-raiz).Unit), 1) and localRaiz.Magnitude < flange.Size.X/2, id)
-			assert(flange.Size.Y/2 >= math.min(w*.19,h*.18)*1.25+.11, id .. " com a traseira da broca exposta")
+			if not dimensoes[id] then
+				local y = h*.53
+				local raiz = r.Vector3.new(0,y,d*(if perfil == "helicoidal" then .20 else .13))
+				local ponta = r.Vector3.new(0,y-(if perfil == "helicoidal" then .42 else .25),origem.Z)
+				local localRaiz = flange.CFrame:PointToObjectSpace(raiz)
+				assert(perto(flange.CFrame.XVector:Dot((ponta-raiz).Unit), 1) and localRaiz.Magnitude < flange.Size.X/2, id)
+				assert(flange.Size.Y/2 >= math.min(w*.19,h*.18)*1.25+.11, id .. " com a traseira da broca exposta")
+			end
 			local apoio = mancal.CFrame.Position - mancal.CFrame.YVector*mancal.Size.Y*.46
 			local dentro = chassi.CFrame:PointToObjectSpace(apoio)
 			assert(math.abs(dentro.X) < chassi.Size.X/2 and math.abs(dentro.Y) < chassi.Size.Y/2 and math.abs(dentro.Z) < chassi.Size.Z/2, id)
@@ -80,7 +89,7 @@ for _, item in itens do
 		local pos = leito.CFrame.Position
 		local topo = pos.Y + leito.Size.Y/2
 		assert(leito.CanCollide and leito.Size.X == bloco*2 and perto(topo, bloco*(1.25/4 + (item.nivel or 0))), id)
-		assert(naGrade(pos.X - bloco + w/2) and perto(pos.Z-leito.Size.Z/2, -d/2), id)
+		assert(naGrade(pos.X - bloco + w/2) and perto(pos.Z-caixa.CFrame.Z-leito.Size.Z/2, -d/2), id)
 		if fornalha then
 			local sensor = m.SensorEntrada
 			assert(leito.Size.Z == bloco*2 and sensor.Size.Z == bloco*2 and sensor.Size.X == bloco*2, id)

@@ -4,6 +4,7 @@ local carregar=require("./suporte/carregador")({Vector3=r.Vector3,CFrame=r.CFram
 local ajustes=carregar("src/shared/AjustesHitbox")
 local reducoes=carregar("src/shared/ReducoesAlturaHitbox")
 local variacoes=carregar("src/shared/AjustesAlturaV3")
+local dimensoes=carregar("src/shared/DimensoesMaquinasV5")
 local M=carregar("src/server/Data/MigracaoHitboxes")
 local projeto=serde.decode("json",fs.readFile("default.project.json"))
 local catalogo=carregar("src/shared/CatalogoMaquinas")
@@ -12,6 +13,7 @@ local total=0
 for id,a in ajustes do
 	local modelo=r.deserializeModel(fs.readFile(projeto.tree.ReplicatedStorage.ModelosMaquinas[id]["$path"]))[1]
 	local nova=r.Vector3.new(table.unpack(catalogo[id].Blocos))*3
+	local v4=if dimensoes[id] then r.Vector3.new(table.unpack(dimensoes[id][1]))*3 else nova
 	assert(modelo.HitboxConstrucao.Size==nova and modelo:GetAttribute("VersaoHitbox")==if variacoes[id] then 3 elseif reducoes[id] then 2 else 1)
 	assert(r.Vector3.new(table.unpack(catalogo[id].Blocos))*3==nova)
 	for _,x in {0,math.pi/2,math.pi,math.pi*1.5} do for _,y in {0,math.pi/2,math.pi,math.pi*1.5} do
@@ -21,9 +23,10 @@ for id,a in ajustes do
 		local antes={MaquinaId=id,Posicao={30,30,30},Rotacao={select(4,rot:GetComponents())}}
 		local dados={MaquinasColocadas={antes},Blueprints={}}
 		local migrado=M.Preparar(dados)
-		local pos=r.Vector3.new(table.unpack(migrado.MaquinasColocadas[1].Posicao))
-		local ea=Volume.CalcularVolume(rot,antiga); local en=Volume.CalcularVolume(rot,nova)
-		local centro=r.Vector3.new((antiga.X-nova.X)/2,-(antiga.Y-nova.Y)/2,0)
+		local antesV5=migrado.BackupHitboxesV5.MaquinasColocadas[1]
+		local pos=r.Vector3.new(table.unpack(if antesV5 then antesV5.Posicao else migrado.MaquinasColocadas[1].Posicao))
+		local ea=Volume.CalcularVolume(rot,antiga); local en=Volume.CalcularVolume(rot,v4)
+		local centro=r.Vector3.new((antiga.X-v4.X)/2,-(antiga.Y-v4.Y)/2,0)
 		assert(((pos+en)-(origem+ea+rot:VectorToWorldSpace(centro))).Magnitude<.001,"Mudou a posicao visual: "..id)
 		assert(dados.VersaoHitboxes==nil and M.Preparar(migrado)==migrado and migrado.BackupHitboxes)
 	end end

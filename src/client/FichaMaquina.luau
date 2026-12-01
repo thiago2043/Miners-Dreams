@@ -22,6 +22,9 @@ function FichaMaquina.RotuloCatalogo(item)
 if item.Preco and (item.Preco ~= "0" or not item.Obtencao) then
 return "$" .. AbreviarInteiro(item.Preco)
 end
+if item.Obtencao == "Renascimento" then
+return if separadorDecimal() == "," then "RN" else "RB"
+end
 return origens[item.Obtencao] or item.Obtencao or Traducao.T("comum.sem_preco", "Sem preço")
 end
 

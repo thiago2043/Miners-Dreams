@@ -2,15 +2,18 @@
 local roblox = require("@lune/roblox")
 local suporte = require("./suporte/interface")
 local animacoes,descartes={},{}
+local sons={}
 local modo
 local jogador={GetAttribute=function(_,id) if id=="NotacaoNumerica" then return modo end end}
 local carregar = require("./suporte/carregador")({
 	Instance = { new = suporte.NovaInstancia }, Enum = roblox.Enum, Color3 = roblox.Color3,
 	Vector2 = roblox.Vector2, UDim = roblox.UDim, UDim2 = roblox.UDim2, ColorSequence = roblox.ColorSequence, task=require("@lune/task"),
 	TweenInfo={new=function(duracao) return {Time=duracao} end},
-}, {Players={LocalPlayer=jogador},TweenService={Create=function(_,objeto,info,destino)
+}, {Players={LocalPlayer=jogador},LocalizationService={RobloxLocaleId="pt-br"},RunService={IsClient=function() return true end},TweenService={Create=function(_,objeto,info,destino)
 	table.insert(animacoes,{Objeto=objeto,Info=info,Destino=destino}); return {Play=function() end}
-end},Debris={AddItem=function(_,objeto,prazo) table.insert(descartes,{objeto,prazo}) end}})
+end},Debris={AddItem=function(_,objeto,prazo) table.insert(descartes,{objeto,prazo}) end}}, {
+	["src/client/SonsJogo"]={Tocar=function(nome) table.insert(sons,nome) end},
+})
 local Painel = carregar("src/client/PainelMoedas")
 local pai = suporte.NovaInstancia("Folder")
 local painel = Painel.new(pai)
@@ -76,6 +79,12 @@ assert(animacao.Objeto.Parent==painel._gui and animacao.Info.Time==.75 and anima
 assert(descartes[1][2]==.8)
 painel:AtualizarRecebimentos("2500"); painel:AtualizarRecebimentos("0"); painel:AtualizarRecebimentos("invalido")
 assert(#animacoes==1,"Repetição, queda ou dado inválido não geram recebimentos.")
+painel:AtualizarRecebimentos("1000000", 2)
+assert(#animacoes==1 and #sons==1, "Entrar no Coop deve iniciar um novo total sem reproduzir as vendas anteriores.")
+painel:AtualizarRecebimentos("1000005", 2)
+assert(#animacoes==2 and #sons==2 and sons[2]=="Recebimento")
+painel:AtualizarRecebimentos("1000050")
+assert(#animacoes==2 and #sons==2, "Sair do Coop volta a usar o total próprio como referência.")
 painel:Destruir(); painel:Destruir()
 painel:AtualizarDinheiro("5")
 assert(painel._gui.destruido and raiz.destruido and painel._valores.Dinheiro.Text == "100Qn")

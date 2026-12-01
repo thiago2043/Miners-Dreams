@@ -1,13 +1,17 @@
 -- Cria os objetos locais de cada jogador e encerra suas conexoes quando este script e destruido.
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Traducao"))
 local ControladorConstrucao = require(script.ControladorConstrucao)
 local InterfaceJogo = require(script.InterfaceJogo)
 local MineriosVisuais = require(script.MineriosVisuais)
 local PreferenciasVisuais = require(script.PreferenciasVisuais)
 local ControlesPlataforma = require(script.ControlesPlataforma)
+local Sons = require(script.SonsJogo)
 
 -- Cada cliente cria seus objetos para Players.LocalPlayer. A interface recebe o mesmo controlador,
 -- compartilhando sua navegacao sem criar outra selecao independente.
+Sons.Iniciar(Players.LocalPlayer)
 local construcao = ControladorConstrucao.new(Players.LocalPlayer)
 local interface = InterfaceJogo.new(Players.LocalPlayer, construcao)
 local controles = ControlesPlataforma.new(Players.LocalPlayer, construcao, interface)
@@ -25,4 +29,5 @@ script.Destroying:Connect(function()
 	interface:Destruir()
 	minerios:Destruir()
 	preferencias:Destruir()
+	Sons.Destruir()
 end)

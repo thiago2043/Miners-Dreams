@@ -632,7 +632,7 @@ caixaAuto.BackgroundColor3, caixaAuto.BorderSizePixel, caixaAuto.ClearTextOnFocu
 caixaAuto.Font, caixaAuto.TextSize, caixaAuto.TextColor3 = Enum.Font.SourceSans, 15, Color3.new(1, 1, 1)
 caixaAuto.PlaceholderText = "Vazio = usar custo (" .. custoBpTexto .. ") ou digite valor"
 caixaAuto.TextXAlignment = Enum.TextXAlignment.Left
-caixaAuto.Text = if blueprint.ModoAutoDinheiro == "Valor" and blueprint.AutoDinheiro then AbreviarInteiro(blueprint.AutoDinheiro) else ""
+caixaAuto.Text = if blueprint.ModoAutoDinheiro == "Valor" then (blueprint.AutoDinheiro or "") else ""
 caixaAuto.Parent = cartao
 arredondar(caixaAuto, 6)
 local padAuto = Instance.new("UIPadding")

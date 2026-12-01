@@ -7,6 +7,8 @@ local bloco = require("../../src/shared/Medidas").Bloco
 local abreviar = require("../../src/shared/AbreviarInteiro")
 local series = require("./series")
 local formas = require("./formas")
+local dimensoes = require("../../src/shared/DimensoesMaquinasV5")
+local redimensionar = require("../redimensionar_maquinas")
 local pasta = "modelos/loja-pos-ascensao"
 local ordem = {
 	{"Mineradoras", 1}, {"Fornalhas", 1}, {"Modificadores", 1}, {"Modificadores", 2}, {"Modificadores", 3},
@@ -51,11 +53,13 @@ for n, serie in series do
 		modelo:SetAttribute("CodigoVisual", codigo)
 		modelo:SetAttribute("AscensoesMinimas", 1)
 		modelo:SetAttribute("PrecoProposto", preco)
+		if dimensoes[id] then redimensionar.Aplicar(modelo, dimensoes[id]) end
+		local tamanho = modelo.HitboxConstrucao.Size / bloco
 		local arquivo = pasta .. "/assets/" .. id .. ".rbxm"
 		fs.writeFile(arquivo, r.serializeModel({modelo}))
 		local info = {
 			id = id, nome = def[1], codigo = codigo, categoria = categoria, arquivo = arquivo,
-			serie = n, blocos = {def[2], def[3], def[4]}, preco = preco, expoente = expoente, ascensoesMinimas = 1,
+			serie = n, blocos = {tamanho.X, tamanho.Z, tamanho.Y}, preco = preco, expoente = expoente, ascensoesMinimas = 1,
 			etapas = modelo:GetAttribute("Etapas"), largura = modelo:GetAttribute("LarguraCorreiaBlocos"),
 			nivel = if categoria == "Modificadores" then def[7] else nil,
 		}

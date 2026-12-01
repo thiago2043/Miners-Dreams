@@ -14,10 +14,12 @@ Princípios LPOO Aplicados:
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local HttpService = game:GetService("HttpService")
 local Catalogo = require(ReplicatedStorage.Shared.CatalogoMaquinas)
+local DisponibilidadeLoja = require(ReplicatedStorage.Shared.DisponibilidadeLoja)
 local AbreviarInteiro = require(script.Parent.FormatarNumero).Inteiro
 local FichaMaquina = require(script.Parent.FichaMaquina)
 local Efeitos = require(ReplicatedStorage.Shared.EfeitosUpgrades)
 local GradePecas = require(script.Parent.GradePecas)
+local Sons = require(script.Parent.SonsJogo)
 local FichaPeca = require(script.Parent.FichaPeca)
 local AnimacaoInterface = require(script.Parent.AnimacaoInterface)
 local GerenciadorJanelas = require(script.Parent.GerenciadorJanelas)
@@ -190,8 +192,10 @@ end
 --- @param id string -- Identificador da máquina no catálogo
 function PainelPecas:Selecionar(id)
 if self._destruido or self._negociando then return end
+local naLoja = DisponibilidadeLoja(Catalogo[id], self._jogador:GetAttribute("Ascensoes"))
+if self.Aba == "Loja" and not naLoja then return end
 if self.Aba == "Inventario" and self._grade:ObterModo() ~= "Estoque"
-and self._jogador:GetAttribute("Inventario_" .. id) == 0 and not Catalogo[id].Obtencao
+and self._jogador:GetAttribute("Inventario_" .. id) == 0 and naLoja
 then
 self._ultimoClique = nil
 self._construcao:SelecionarMaquina(id, "Loja")
@@ -280,7 +284,8 @@ self._contagensPlot and (self._contagensPlot[id] or 0)
 )
 end
 self._chaveDescricao = chaveDescricao
-self._grade:DefinirSaldo(self._jogador:GetAttribute("Dinheiro"))
+local ascensoes = self._jogador:GetAttribute("Ascensoes")
+self._grade:DefinirSaldo(self._jogador:GetAttribute("Dinheiro"), ascensoes)
 self._grade:ConcluirAtualizacao()
 
 self._fichaValida = false
@@ -324,7 +329,7 @@ for acao, botao in self._acoes do
 local disponivel = visivelFicha and item ~= nil and pronto and self._fichaValida and not self._negociando
 if acao == "Colocar" then disponivel = disponivel and (administrativo or ((quantidade > 0 or copia) and RegrasCoop.JogadorPode(self._jogador, "Colocar"))) end
 if acao == "Vender" then disponivel = disponivel and quantidade > 0 and not copia and not item.Obtencao and RegrasCoop.JogadorPode(self._jogador, "Vender") end
-if acao == "Comprar" then disponivel = disponivel and not item.Obtencao and RegrasCoop.JogadorPode(self._jogador, "Comprar") end
+if acao == "Comprar" then disponivel = disponivel and DisponibilidadeLoja(item, ascensoes) and RegrasCoop.JogadorPode(self._jogador, "Comprar") end
 botao:DefinirDisponivel(disponivel)
 botao:ObterInstancia().Text = self._negociando == acao and (acao == "Comprar" and "Comprando..." or "Vendendo...")
 or (item and acao ~= "Colocar" and item.Obtencao)
@@ -351,6 +356,11 @@ return self._rede:fetch(acao, selecao.MaquinaId, configuracao)
 end)
 if self._destruido then return end
 self._negociando = nil
+if comunicou and sucesso == true and type(mensagem) == "string" then
+	if acao == "Comprar" then Sons.Tocar("Compra") elseif acao == "Vender" then Sons.Tocar("Venda") end
+else
+	Sons.Tocar("Recusa")
+end
 local atual = self._construcao:ObterSelecao(self.Aba)
 if not atual or atual.Id ~= selecao.Id or not self._construcao.Navegacao:Contem("Ficha" .. self.Aba) then
 self:Atualizar()

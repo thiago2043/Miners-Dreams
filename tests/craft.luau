@@ -56,7 +56,7 @@ end
 dados:Sincronizar()
 local inicial = perfil.Data.Dinheiro
 for id, item in Catalogo do
-	if item.Obtencao or dados:ObterQuantidade(id) > 0 then continue end
+	if item.Obtencao or item.AntesDaAscensao or item.AscensoesMinimas or dados:ObterQuantidade(id) > 0 then continue end
 	assert(dados:ComprarMaquina(id),id)
 	inicial = Inteiro.subtrair(inicial,item.Preco)
 end

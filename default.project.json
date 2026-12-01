@@ -10,6 +10,546 @@
                                                       },
                                            "ModelosMaquinas":  {
                                                                    "$className":  "Folder",
+                                                                   "LojaIntermediariaX01":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX01.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM01":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM01.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX02":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX02.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF01":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF01.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX03":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX03.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX04":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX04.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX05":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX05.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM02":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM02.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF02":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF02.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX06":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX06.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX07":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX07.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM03":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM03.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX08":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX08.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF03":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF03.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX09":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX09.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX10":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX10.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF04":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF04.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX11":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX11.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM04":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM04.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX12":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX12.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX13":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX13.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF05":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF05.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX14":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX14.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM05":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM05.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX15":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX15.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF06":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF06.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX16":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX16.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX17":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX17.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX18":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX18.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM06":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM06.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX19":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX19.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF07":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF07.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX20":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX20.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM07":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM07.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX21":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX21.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF08":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF08.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX22":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX22.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX23":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX23.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM08":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM08.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF09":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF09.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX24":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX24.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX25":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX25.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM09":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM09.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX26":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX26.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX27":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX27.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF10":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF10.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX28":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX28.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX29":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX29.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM10":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM10.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX30":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX30.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF11":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF11.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX31":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX31.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX32":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX32.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM11":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM11.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX33":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX33.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF12":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF12.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX34":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX34.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX35":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX35.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM12":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM12.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX36":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX36.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX37":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX37.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF13":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF13.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX38":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX38.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM13":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM13.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX39":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX39.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX40":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX40.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF14":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF14.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX41":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX41.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM14":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM14.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX42":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX42.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX43":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX43.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF15":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF15.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX44":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX44.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM15":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM15.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX45":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX45.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX46":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX46.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaF16":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaF16.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaM16":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaM16.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX47":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX47.rbxm"
+                                                                                         },
+                                                                   "LojaIntermediariaX48":  {
+                                                                                             "$path":  "modelos/loja-intermediaria/assets/LojaIntermediariaX48.rbxm"
+                                                                                         },
+                                                                   "LojaPosAscM01":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM01.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF01":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF01.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX01":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX01.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX02":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX02.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX03":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX03.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM02":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM02.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF02":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF02.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX04":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX04.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX05":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX05.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX06":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX06.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM03":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM03.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF03":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF03.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX07":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX07.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX08":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX08.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX09":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX09.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM04":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM04.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF04":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF04.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX10":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX10.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX11":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX11.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX12":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX12.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM05":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM05.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF05":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF05.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX13":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX13.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX14":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX14.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX15":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX15.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM06":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM06.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF06":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF06.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX16":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX16.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX17":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX17.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX18":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX18.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM07":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM07.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF07":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF07.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX19":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX19.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX20":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX20.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX21":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX21.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM08":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM08.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF08":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF08.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX22":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX22.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX23":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX23.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX24":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX24.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM09":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM09.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF09":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF09.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX25":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX25.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX26":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX26.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX27":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX27.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM10":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM10.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF10":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF10.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX28":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX28.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX29":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX29.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX30":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX30.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM11":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM11.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF11":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF11.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX31":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX31.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX32":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX32.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX33":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX33.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM12":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM12.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF12":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF12.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX34":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX34.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX35":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX35.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX36":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX36.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM13":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM13.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF13":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF13.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX37":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX37.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX38":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX38.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX39":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX39.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM14":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM14.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF14":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF14.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX40":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX40.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX41":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX41.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX42":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX42.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM15":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM15.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF15":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF15.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX43":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX43.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX44":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX44.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX45":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX45.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM16":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM16.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF16":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF16.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX46":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX46.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX47":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX47.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX48":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX48.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM17":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM17.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF17":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF17.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX49":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX49.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX50":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX50.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX51":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX51.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM18":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM18.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF18":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF18.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX52":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX52.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX53":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX53.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX54":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX54.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM19":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM19.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF19":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF19.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX55":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX55.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX56":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX56.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX57":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX57.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscM20":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscM20.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscF20":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscF20.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX58":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX58.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX59":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX59.rbxm"
+                                                                                  },
+                                                                   "LojaPosAscX60":  {
+                                                                                      "$path":  "modelos/loja-pos-ascensao/assets/LojaPosAscX60.rbxm"
+                                                                                  },
                                                                    "MineradoraBasica":  {
                                                                                             "$path":  "modelos/mineradoras/assets/MineradoraBasica.rbxm"
                                                                                         },

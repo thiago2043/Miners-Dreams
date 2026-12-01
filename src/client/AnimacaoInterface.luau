@@ -1,3 +1,4 @@
+local Sons = require(script.Parent.SonsJogo)
 local TweenService = game:GetService("TweenService")
 
 local AnimacaoInterface = {}
@@ -106,6 +107,7 @@ end
 if visivel then
 local posFinal = if not flutuante then estado.PosicaoBase else quadro.Position
 
+if not flutuante then Sons.Tocar("AbrirJanela") end
 quadro:SetAttribute("FechandoUI", nil)
 quadro:SetAttribute("AnimandoUI", true)
 escala.Scale = 0.02
@@ -146,6 +148,7 @@ return
 end
 
 local posBase = if not flutuante then estado.PosicaoBase else quadro.Position
+if not flutuante then Sons.Tocar("FecharJanela") end
 quadro:SetAttribute("AnimandoUI", true)
 quadro:SetAttribute("FechandoUI", true)
 

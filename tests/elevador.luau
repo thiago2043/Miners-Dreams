@@ -288,9 +288,10 @@ local ctrlFixacao=setmetatable({
 assert(ctrlFixacao:AlternarFixacaoAba("Inventario"))
 assert(ctrlFixacao:AlternarFixacaoAba("CatalogoADM"))
 assert(ctrlFixacao:ColocarSelecionada("Inventario",true))
-assert(abas.Inventario and abas.FichaInventario and abas.CatalogoADM and not abas.Loja)
-saidaColocacao(); assert(preservou and abas.Inventario)
+assert(abas.Inventario and not abas.FichaInventario and abas.CatalogoADM and not abas.Loja)
+saidaColocacao(); assert(not preservou and abas.Inventario)
 assert(not ctrlFixacao:AlternarFixacaoAba("Inventario"))
+abas.FichaInventario = true
 assert(ctrlFixacao:ColocarSelecionada("Inventario",true))
 assert(not abas.Inventario and abas.CatalogoADM)
 saidaColocacao(); assert(not preservou)

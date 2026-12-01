@@ -6,6 +6,7 @@ local Config=require(ReplicatedStorage.Shared.Configuracoes)
 local Formatar = require(script.Parent.FormatarNumero)
 local BarraProgressao = require(script.Parent.BarraProgressao)
 local Botao = require(script.Parent.Botao)
+local Sons = require(script.Parent.SonsJogo)
 local AnimacaoInterface = require(script.Parent.AnimacaoInterface)
 local GerenciadorJanelas = require(script.Parent.GerenciadorJanelas)
 
@@ -196,6 +197,7 @@ function PainelPrestigio:Reencarnar(confirmada)
 	local comunicou, sucesso, mensagem = pcall(function() return self._rede:fetch("Reencarnar", indice) end)
 	if self._destruido then return end
 	self._enviando = false
+	Sons.Tocar(if comunicou and sucesso == true and type(mensagem) == "string" then "Renascimento" else "Recusa")
 	self._mensagem.Text = comunicou and type(sucesso) == "boolean" and type(mensagem) == "string"
 		and mensagem or "Não foi possível concluir a reencarnação. Confira seus dados antes de tentar novamente."
 	self:Atualizar()
@@ -214,6 +216,7 @@ function PainelPrestigio:Ascender()
 		local comunicou, sucesso, mensagem = pcall(self._rede.fetch, self._rede, "Ascender", estado.Ascensoes, geracao)
 		if self._destruido then return end
 		self._enviando = false
+		Sons.Tocar(if comunicou and sucesso == true and type(mensagem) == "string" then "Ascensao" else "Recusa")
 		self._mensagem.Text = if comunicou and type(sucesso) == "boolean" and type(mensagem) == "string" then mensagem
 			else "Não foi possível confirmar a Ascensão. Confira o contador antes de tentar novamente."
 		self:Atualizar()

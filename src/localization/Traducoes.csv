@@ -903,3 +903,187 @@ msg.coop_saiu_aviso,MensagensServidor,,Você saiu do modo Coop e voltou ao seu p
 msg.coop_recusada,MensagensServidor,,Solicitação recusada.,Solicitação recusada.,Request declined.
 msg.coop_desbanido,MensagensServidor,,Banimento de Coop removido.,Banimento de Coop removido.,Co-op ban removed.
 msg.coop_banido_voce,MensagensServidor,,Você foi banido do modo Coop deste jogador.,Você foi banido do modo Coop deste jogador.,You are banned from this player's Co-op.
+maquina.LojaIntermediariaX01,MaquinasLojaAdicionais,,Escova de latão,Escova de latão,Brass Brush
+maquina.LojaIntermediariaM01,MaquinasLojaAdicionais,,Mineradora de cassiterita,Mineradora de cassiterita,Cassiterite Miner
+maquina.LojaIntermediariaX02,MaquinasLojaAdicionais,,Pulsador de solda,Pulsador de solda,Solder Pulser
+maquina.LojaIntermediariaF01,MaquinasLojaAdicionais,,Fornalha de banho de sal,Fornalha de banho de sal,Salt Bath Furnace
+maquina.LojaIntermediariaX03,MaquinasLojaAdicionais,,Sapatas de flúor,Sapatas de flúor,Fluorine Shoes
+maquina.LojaIntermediariaX04,MaquinasLojaAdicionais,,Grampo de cobre anódico,Grampo de cobre anódico,Anodic Copper Clamp
+maquina.LojaIntermediariaX05,MaquinasLojaAdicionais,,Injetor de cromo frio,Injetor de cromo frio,Cold Chrome Injector
+maquina.LojaIntermediariaM02,MaquinasLojaAdicionais,,Escavadora de cromo,Escavadora de cromo,Chrome Excavator
+maquina.LojaIntermediariaF02,MaquinasLojaAdicionais,,Fornalha de cromo tubular,Fornalha de cromo tubular,Tubular Chrome Furnace
+maquina.LojaIntermediariaX06,MaquinasLojaAdicionais,,Prensa de cromo azul,Prensa de cromo azul,Blue Chrome Press
+maquina.LojaIntermediariaX07,MaquinasLojaAdicionais,,Válvula de néon líquido,Válvula de néon líquido,Liquid Neon Valve
+maquina.LojaIntermediariaM03,MaquinasLojaAdicionais,,Mineradora de níquel líquido,Mineradora de níquel líquido,Liquid Nickel Miner
+maquina.LojaIntermediariaX08,MaquinasLojaAdicionais,,Colar de níquel capilar,Colar de níquel capilar,Capillary Nickel Collar
+maquina.LojaIntermediariaF03,MaquinasLojaAdicionais,,Fornalha de grãos de níquel,Fornalha de grãos de níquel,Nickel Grain Furnace
+maquina.LojaIntermediariaX09,MaquinasLojaAdicionais,,Peneira de metal poroso,Peneira de metal poroso,Porous Metal Sieve
+maquina.LojaIntermediariaX10,MaquinasLojaAdicionais,,Canal de pressão capilar,Canal de pressão capilar,Capillary Pressure Channel
+maquina.LojaIntermediariaF04,MaquinasLojaAdicionais,,Fornalha de têmpera rubra,Fornalha de têmpera rubra,Crimson Quench Furnace
+maquina.LojaIntermediariaX11,MaquinasLojaAdicionais,,Pino de cisalhamento,Pino de cisalhamento,Shear Pin
+maquina.LojaIntermediariaM04,MaquinasLojaAdicionais,,Mineradora de minério sinterizado,Mineradora de minério sinterizado,Sintered Ore Miner
+maquina.LojaIntermediariaX12,MaquinasLojaAdicionais,,Desbastador de silicato,Desbastador de silicato,Silicate Rougher
+maquina.LojaIntermediariaX13,MaquinasLojaAdicionais,,Grade de escória rubra,Grade de escória rubra,Crimson Slag Grate
+maquina.LojaIntermediariaF05,MaquinasLojaAdicionais,,Fornalha a vácuo de fenda,Fornalha a vácuo de fenda,Slotted Vacuum Furnace
+maquina.LojaIntermediariaX14,MaquinasLojaAdicionais,,Fenda de silicato espelhado,Fenda de silicato espelhado,Mirrored Silicate Slit
+maquina.LojaIntermediariaM05,MaquinasLojaAdicionais,,Escavadora de hematita polida,Escavadora de hematita polida,Polished Hematite Excavator
+maquina.LojaIntermediariaX15,MaquinasLojaAdicionais,,Coroa de gotas metálicas,Coroa de gotas metálicas,Metallic Droplet Crown
+maquina.LojaIntermediariaF06,MaquinasLojaAdicionais,,Fornalha de placas rubras,Fornalha de placas rubras,Crimson Plate Furnace
+maquina.LojaIntermediariaX16,MaquinasLojaAdicionais,,Palheta de fosfato vítreo,Palheta de fosfato vítreo,Vitreous Phosphate Vane
+maquina.LojaIntermediariaX17,MaquinasLojaAdicionais,,Prensa de escama vítrea,Prensa de escama vítrea,Vitreous Scale Press
+maquina.LojaIntermediariaX18,MaquinasLojaAdicionais,,Relé de ferrita roxa,Relé de ferrita roxa,Purple Ferrite Relay
+maquina.LojaIntermediariaM06,MaquinasLojaAdicionais,,Mineradora de ferrita orientada,Mineradora de ferrita orientada,Oriented Ferrite Miner
+maquina.LojaIntermediariaX19,MaquinasLojaAdicionais,,Indutor de ferrita orientada,Indutor de ferrita orientada,Oriented Ferrite Inductor
+maquina.LojaIntermediariaF07,MaquinasLojaAdicionais,,Fornalha de arco de ferrita,Fornalha de arco de ferrita,Ferrite Arc Furnace
+maquina.LojaIntermediariaX20,MaquinasLojaAdicionais,,Trilho de histerese,Trilho de histerese,Hysteresis Rail
+maquina.LojaIntermediariaM07,MaquinasLojaAdicionais,,Escavadora de minério coercivo,Escavadora de minério coercivo,Coercive Ore Excavator
+maquina.LojaIntermediariaX21,MaquinasLojaAdicionais,,Porta de inversão magnética,Porta de inversão magnética,Magnetic Inversion Gate
+maquina.LojaIntermediariaF08,MaquinasLojaAdicionais,,Fornalha de banho ferromagnético,Fornalha de banho ferromagnético,Ferromagnetic Bath Furnace
+maquina.LojaIntermediariaX22,MaquinasLojaAdicionais,,Colimador de pó ferrimagnético,Colimador de pó ferrimagnético,Ferrimagnetic Powder Collimator
+maquina.LojaIntermediariaX23,MaquinasLojaAdicionais,,Arranjo de dipolos,Arranjo de dipolos,Dipole Array
+maquina.LojaIntermediariaM08,MaquinasLojaAdicionais,,Mineradora de agulhas magnéticas,Mineradora de agulhas magnéticas,Magnetic Needle Miner
+maquina.LojaIntermediariaF09,MaquinasLojaAdicionais,,Fornalha de retorno magnético,Fornalha de retorno magnético,Magnetic Return Furnace
+maquina.LojaIntermediariaX24,MaquinasLojaAdicionais,,Bobina de polaridade reversa,Bobina de polaridade reversa,Reverse Polarity Coil
+maquina.LojaIntermediariaX25,MaquinasLojaAdicionais,,Pórtico de domínios magnéticos,Pórtico de domínios magnéticos,Magnetic Domain Gantry
+maquina.LojaIntermediariaM09,MaquinasLojaAdicionais,,Escavadora de cristal bifásico,Escavadora de cristal bifásico,Biphasic Crystal Excavator
+maquina.LojaIntermediariaX26,MaquinasLojaAdicionais,,Lente de cristal bifásico,Lente de cristal bifásico,Biphasic Crystal Lens
+maquina.LojaIntermediariaX27,MaquinasLojaAdicionais,,Separador de facetas gêmeas,Separador de facetas gêmeas,Twin Facet Separator
+maquina.LojaIntermediariaF10,MaquinasLojaAdicionais,,Fornalha de corpos gêmeos,Fornalha de corpos gêmeos,Twin Body Furnace
+maquina.LojaIntermediariaX28,MaquinasLojaAdicionais,,Malha de venas prismáticas,Malha de venas prismáticas,Prismatic Vein Mesh
+maquina.LojaIntermediariaX29,MaquinasLojaAdicionais,,Bomba de vidro polar,Bomba de vidro polar,Polar Glass Pump
+maquina.LojaIntermediariaM10,MaquinasLojaAdicionais,,Mineradora de veios lamelares,Mineradora de veios lamelares,Lamellar Vein Miner
+maquina.LojaIntermediariaX30,MaquinasLojaAdicionais,,Viga de tração de vidro,Viga de tração de vidro,Glass Tension Beam
+maquina.LojaIntermediariaF11,MaquinasLojaAdicionais,,Fornalha de fibras prismáticas,Fornalha de fibras prismáticas,Prismatic Fiber Furnace
+maquina.LojaIntermediariaX31,MaquinasLojaAdicionais,,Reator de clivagem térmica,Reator de clivagem térmica,Thermal Cleavage Reactor
+maquina.LojaIntermediariaX32,MaquinasLojaAdicionais,,Ressonador de camada dupla,Ressonador de camada dupla,Dual-Layer Resonator
+maquina.LojaIntermediariaM11,MaquinasLojaAdicionais,,Escavadora de rocha metaestável,Escavadora de rocha metaestável,Metastable Rock Excavator
+maquina.LojaIntermediariaX33,MaquinasLojaAdicionais,,Trefila de fase vítrea,Trefila de fase vítrea,Vitreous Phase Drawplate
+maquina.LojaIntermediariaF12,MaquinasLojaAdicionais,,Fornalha de face estável,Fornalha de face estável,Stable Face Furnace
+maquina.LojaIntermediariaX34,MaquinasLojaAdicionais,,Anel de fase trincada,Anel de fase trincada,Cracked Phase Ring
+maquina.LojaIntermediariaX35,MaquinasLojaAdicionais,,Coletor de poeira bifásica,Coletor de poeira bifásica,Biphasic Dust Collector
+maquina.LojaIntermediariaM12,MaquinasLojaAdicionais,,Mineradora de basalto refratado,Mineradora de basalto refratado,Refracted Basalt Miner
+maquina.LojaIntermediariaX36,MaquinasLojaAdicionais,,Compensador de tensão prismática,Compensador de tensão prismática,Prismatic Stress Compensator
+maquina.LojaIntermediariaX37,MaquinasLojaAdicionais,,Pórtico de fase estável,Pórtico de fase estável,Stable Phase Gantry
+maquina.LojaIntermediariaF13,MaquinasLojaAdicionais,,Fornalha de sal dourado,Fornalha de sal dourado,Golden Salt Furnace
+maquina.LojaIntermediariaX38,MaquinasLojaAdicionais,,Prensa de fronteira térmica,Prensa de fronteira térmica,Thermal Boundary Press
+maquina.LojaIntermediariaM13,MaquinasLojaAdicionais,,Mineradora de veios dourados,Mineradora de veios dourados,Golden Vein Miner
+maquina.LojaIntermediariaX39,MaquinasLojaAdicionais,,Escudo de sopro quente,Escudo de sopro quente,Hot Blast Shield
+maquina.LojaIntermediariaX40,MaquinasLojaAdicionais,,Lente de fusão espelhada,Lente de fusão espelhada,Mirrored Fusion Lens
+maquina.LojaIntermediariaF14,MaquinasLojaAdicionais,,Fornalha de fusão espelhada,Fornalha de fusão espelhada,Mirrored Fusion Furnace
+maquina.LojaIntermediariaX41,MaquinasLojaAdicionais,,Válvula de metal incandescente,Válvula de metal incandescente,Incandescent Metal Valve
+maquina.LojaIntermediariaM14,MaquinasLojaAdicionais,,Escavadora de estratos radiantes,Escavadora de estratos radiantes,Radiant Strata Excavator
+maquina.LojaIntermediariaX42,MaquinasLojaAdicionais,,Colar de refluxo luminoso,Colar de refluxo luminoso,Luminous Reflux Collar
+maquina.LojaIntermediariaX43,MaquinasLojaAdicionais,,Colisor de fluxo térmico,Colisor de fluxo térmico,Thermal Flux Collider
+maquina.LojaIntermediariaF15,MaquinasLojaAdicionais,,Fornalha de descarga radial,Fornalha de descarga radial,Radial Discharge Furnace
+maquina.LojaIntermediariaX44,MaquinasLojaAdicionais,,Grade de retorno incandescente,Grade de retorno incandescente,Incandescent Return Grate
+maquina.LojaIntermediariaM15,MaquinasLojaAdicionais,,Mineradora de escória branca,Mineradora de escória branca,White Slag Miner
+maquina.LojaIntermediariaX45,MaquinasLojaAdicionais,,Concentrador de chama branca,Concentrador de chama branca,White Flame Concentrator
+maquina.LojaIntermediariaX46,MaquinasLojaAdicionais,,Canal de arco contínuo,Canal de arco contínuo,Continuous Arc Channel
+maquina.LojaIntermediariaF16,MaquinasLojaAdicionais,,Fornalha de reação contínua,Fornalha de reação contínua,Continuous Reaction Furnace
+maquina.LojaIntermediariaM16,MaquinasLojaAdicionais,,Escavadora do primeiro limiar,Escavadora do primeiro limiar,First Threshold Excavator
+maquina.LojaIntermediariaX47,MaquinasLojaAdicionais,,Ressonador de fusão controlada,Ressonador de fusão controlada,Controlled Fusion Resonator
+maquina.LojaIntermediariaX48,MaquinasLojaAdicionais,,Pórtico do primeiro limiar,Pórtico do primeiro limiar,First Threshold Gantry
+maquina.LojaPosAscM01,MaquinasLojaAdicionais,,Mineradora de cerâmica orbital,Mineradora de cerâmica orbital,Orbital Ceramic Miner
+maquina.LojaPosAscF01,MaquinasLojaAdicionais,,Fornalha de zircônia,Fornalha de zircônia,Zirconia Furnace
+maquina.LojaPosAscX01,MaquinasLojaAdicionais,,Raspador de caulim,Raspador de caulim,Kaolin Scraper
+maquina.LojaPosAscX02,MaquinasLojaAdicionais,,Pinça de zircônia,Pinça de zircônia,Zirconia Tongs
+maquina.LojaPosAscX03,MaquinasLojaAdicionais,,Peneira de magnesita,Peneira de magnesita,Magnesite Sieve
+maquina.LojaPosAscM02,MaquinasLojaAdicionais,,Escavadora de caulim polar,Escavadora de caulim polar,Polar Kaolin Excavator
+maquina.LojaPosAscF02,MaquinasLojaAdicionais,,Fornalha de casca sinterizada,Fornalha de casca sinterizada,Sintered Shell Furnace
+maquina.LojaPosAscX04,MaquinasLojaAdicionais,,Revestidor de porcelana,Revestidor de porcelana,Porcelain Coater
+maquina.LojaPosAscX05,MaquinasLojaAdicionais,,Arco cerâmico de têmpera,Arco cerâmico de têmpera,Ceramic Quench Arc
+maquina.LojaPosAscX06,MaquinasLojaAdicionais,,Crivo de alumina azul,Crivo de alumina azul,Blue Alumina Sieve
+maquina.LojaPosAscM03,MaquinasLojaAdicionais,,Mineradora de hélio superfluido,Mineradora de hélio superfluido,Superfluid Helium Miner
+maquina.LojaPosAscF03,MaquinasLojaAdicionais,,Fornalha de circulação criogênica,Fornalha de circulação criogênica,Cryogenic Circulation Furnace
+maquina.LojaPosAscX07,MaquinasLojaAdicionais,,Dosador de hélio líquido,Dosador de hélio líquido,Liquid Helium Doser
+maquina.LojaPosAscX08,MaquinasLojaAdicionais,,Chave de fluxo frio,Chave de fluxo frio,Cold Flow Switch
+maquina.LojaPosAscX09,MaquinasLojaAdicionais,,Trilho de gás rarefeito,Trilho de gás rarefeito,Rarefied Gas Rail
+maquina.LojaPosAscM04,MaquinasLojaAdicionais,,Escavadora de banho criogênico,Escavadora de banho criogênico,Cryogenic Bath Excavator
+maquina.LojaPosAscF04,MaquinasLojaAdicionais,,Fornalha de hélio comprimido,Fornalha de hélio comprimido,Compressed Helium Furnace
+maquina.LojaPosAscX10,MaquinasLojaAdicionais,,Condensador de hélio verde,Condensador de hélio verde,Green Helium Condenser
+maquina.LojaPosAscX11,MaquinasLojaAdicionais,,Prensa superfluida,Prensa superfluida,Superfluid Press
+maquina.LojaPosAscX12,MaquinasLojaAdicionais,,Anel de choque criogênico,Anel de choque criogênico,Cryogenic Shock Ring
+maquina.LojaPosAscM05,MaquinasLojaAdicionais,,Mineradora de escória solar,Mineradora de escória solar,Solar Slag Miner
+maquina.LojaPosAscF05,MaquinasLojaAdicionais,,Fornalha de têmpera solar,Fornalha de têmpera solar,Solar Quench Furnace
+maquina.LojaPosAscX13,MaquinasLojaAdicionais,,Garra de tungstênio solar,Garra de tungstênio solar,Solar Tungsten Claw
+maquina.LojaPosAscX14,MaquinasLojaAdicionais,,Bobina de cobre solar,Bobina de cobre solar,Solar Copper Coil
+maquina.LojaPosAscX15,MaquinasLojaAdicionais,,Lacre de escória radiante,Lacre de escória radiante,Radiant Slag Seal
+maquina.LojaPosAscM06,MaquinasLojaAdicionais,,Escavadora de tungstênio solar,Escavadora de tungstênio solar,Solar Tungsten Excavator
+maquina.LojaPosAscF06,MaquinasLojaAdicionais,,Fornalha de arco de tungstênio,Fornalha de arco de tungstênio,Tungsten Arc Furnace
+maquina.LojaPosAscX16,MaquinasLojaAdicionais,,Fole de carbeto dourado,Fole de carbeto dourado,Golden Carbide Bellows
+maquina.LojaPosAscX17,MaquinasLojaAdicionais,,Trefila de arco de tungstênio,Trefila de arco de tungstênio,Tungsten Arc Drawplate
+maquina.LojaPosAscX18,MaquinasLojaAdicionais,,Portal de fundente solar,Portal de fundente solar,Solar Flux Portal
+maquina.LojaPosAscM07,MaquinasLojaAdicionais,,Mineradora de espinélio de fase,Mineradora de espinélio de fase,Phase Spinel Miner
+maquina.LojaPosAscF07,MaquinasLojaAdicionais,,Fornalha de gema birrefringente,Fornalha de gema birrefringente,Birefringent Gem Furnace
+maquina.LojaPosAscX19,MaquinasLojaAdicionais,,Prisma de espinélio,Prisma de espinélio,Spinel Prism
+maquina.LojaPosAscX20,MaquinasLojaAdicionais,,Colimador de granada rosa,Colimador de granada rosa,Rose Garnet Collimator
+maquina.LojaPosAscX21,MaquinasLojaAdicionais,,Ressonador de quartzo rosa,Ressonador de quartzo rosa,Rose Quartz Resonator
+maquina.LojaPosAscM08,MaquinasLojaAdicionais,,Escavadora de quartzo de fase,Escavadora de quartzo de fase,Phase Quartz Excavator
+maquina.LojaPosAscF08,MaquinasLojaAdicionais,,Fornalha de espelhos de fase,Fornalha de espelhos de fase,Phase Mirror Furnace
+maquina.LojaPosAscX22,MaquinasLojaAdicionais,,Separador birrefringente,Separador birrefringente,Birefringent Separator
+maquina.LojaPosAscX23,MaquinasLojaAdicionais,,Matriz de espelhos de fase,Matriz de espelhos de fase,Phase Mirror Matrix
+maquina.LojaPosAscX24,MaquinasLojaAdicionais,,Cascata de espinélio rosa,Cascata de espinélio rosa,Rose Spinel Cascade
+maquina.LojaPosAscM09,MaquinasLojaAdicionais,,Mineradora de gravidade inversa,Mineradora de gravidade inversa,Inverse Gravity Miner
+maquina.LojaPosAscF09,MaquinasLojaAdicionais,,Fornalha de lastro invertido,Fornalha de lastro invertido,Inverted Ballast Furnace
+maquina.LojaPosAscX25,MaquinasLojaAdicionais,,Lastro de gravidade inversa,Lastro de gravidade inversa,Inverse Gravity Ballast
+maquina.LojaPosAscX26,MaquinasLojaAdicionais,,Pêndulo gravítico,Pêndulo gravítico,Gravitic Pendulum
+maquina.LojaPosAscX27,MaquinasLojaAdicionais,,Prisma de lente gravitacional,Prisma de lente gravitacional,Gravitational Lens Prism
+maquina.LojaPosAscM10,MaquinasLojaAdicionais,,Escavadora de lentes gravíticas,Escavadora de lentes gravíticas,Gravitic Lens Excavator
+maquina.LojaPosAscF10,MaquinasLojaAdicionais,,Fornalha de poço gravítico,Fornalha de poço gravítico,Gravity Well Furnace
+maquina.LojaPosAscX28,MaquinasLojaAdicionais,,Válvula de poço gravítico,Válvula de poço gravítico,Gravity Well Valve
+maquina.LojaPosAscX29,MaquinasLojaAdicionais,,Malha de massa aparente,Malha de massa aparente,Apparent Mass Mesh
+maquina.LojaPosAscX30,MaquinasLojaAdicionais,,Colisor de marés gravíticas,Colisor de marés gravíticas,Gravitic Tide Collider
+maquina.LojaPosAscM11,MaquinasLojaAdicionais,,Mineradora de vácuo pressurizado,Mineradora de vácuo pressurizado,Pressurized Vacuum Miner
+maquina.LojaPosAscF11,MaquinasLojaAdicionais,,Fornalha de expansão adiabática,Fornalha de expansão adiabática,Adiabatic Expansion Furnace
+maquina.LojaPosAscX31,MaquinasLojaAdicionais,,Vácuostato de néon,Vácuostato de néon,Neon Vacuostat
+maquina.LojaPosAscX32,MaquinasLojaAdicionais,,Ejetor de pulso ultravácuo,Ejetor de pulso ultravácuo,Ultravacuum Pulse Ejector
+maquina.LojaPosAscX33,MaquinasLojaAdicionais,,Grade de expansão adiabática,Grade de expansão adiabática,Adiabatic Expansion Grate
+maquina.LojaPosAscM12,MaquinasLojaAdicionais,,Escavadora de cavidade evacuada,Escavadora de cavidade evacuada,Evacuated Cavity Excavator
+maquina.LojaPosAscF12,MaquinasLojaAdicionais,,Fornalha de pulso ultravácuo,Fornalha de pulso ultravácuo,Ultravacuum Pulse Furnace
+maquina.LojaPosAscX34,MaquinasLojaAdicionais,,Válvula de cavidade evacuada,Válvula de cavidade evacuada,Evacuated Cavity Valve
+maquina.LojaPosAscX35,MaquinasLojaAdicionais,,Câmara de emissão de vácuo,Câmara de emissão de vácuo,Vacuum Emission Chamber
+maquina.LojaPosAscX36,MaquinasLojaAdicionais,,Reator de pressão negativa,Reator de pressão negativa,Negative Pressure Reactor
+maquina.LojaPosAscM13,MaquinasLojaAdicionais,,Mineradora de neutrinos lentos,Mineradora de neutrinos lentos,Slow Neutrino Miner
+maquina.LojaPosAscF13,MaquinasLojaAdicionais,,Fornalha de feixe de neutrinos,Fornalha de feixe de neutrinos,Neutrino Beam Furnace
+maquina.LojaPosAscX37,MaquinasLojaAdicionais,,Sonda de neutrinos lentos,Sonda de neutrinos lentos,Slow Neutrino Probe
+maquina.LojaPosAscX38,MaquinasLojaAdicionais,,Janela de antineutrinos,Janela de antineutrinos,Antineutrino Window
+maquina.LojaPosAscX39,MaquinasLojaAdicionais,,Retificador de pulsos neutros,Retificador de pulsos neutros,Neutral Pulse Rectifier
+maquina.LojaPosAscM14,MaquinasLojaAdicionais,,Escavadora de antineutrinos,Escavadora de antineutrinos,Antineutrino Excavator
+maquina.LojaPosAscF14,MaquinasLojaAdicionais,,Fornalha de captura de antineutrinos,Fornalha de captura de antineutrinos,Antineutrino Capture Furnace
+maquina.LojaPosAscX40,MaquinasLojaAdicionais,,Lente de captura rubra,Lente de captura rubra,Crimson Capture Lens
+maquina.LojaPosAscX41,MaquinasLojaAdicionais,,Ciclotron de neutrinos,Ciclotron de neutrinos,Neutrino Cyclotron
+maquina.LojaPosAscX42,MaquinasLojaAdicionais,,Ressonador de antineutrinos,Ressonador de antineutrinos,Antineutrino Resonator
+maquina.LojaPosAscM15,MaquinasLojaAdicionais,,Mineradora de horizonte refratado,Mineradora de horizonte refratado,Refracted Horizon Miner
+maquina.LojaPosAscF15,MaquinasLojaAdicionais,,Fornalha de horizonte focal,Fornalha de horizonte focal,Focal Horizon Furnace
+maquina.LojaPosAscX43,MaquinasLojaAdicionais,,Limiar de refração,Limiar de refração,Refraction Threshold
+maquina.LojaPosAscX44,MaquinasLojaAdicionais,,Prisma do horizonte focal,Prisma do horizonte focal,Focal Horizon Prism
+maquina.LojaPosAscX45,MaquinasLojaAdicionais,,Fenda de espelho esférico,Fenda de espelho esférico,Spherical Mirror Slit
+maquina.LojaPosAscM16,MaquinasLojaAdicionais,,Escavadora de horizonte de vidro,Escavadora de horizonte de vidro,Glass Horizon Excavator
+maquina.LojaPosAscF16,MaquinasLojaAdicionais,,Fornalha de horizonte de vidro,Fornalha de horizonte de vidro,Glass Horizon Furnace
+maquina.LojaPosAscX46,MaquinasLojaAdicionais,,Canal de vidro focal,Canal de vidro focal,Focal Glass Channel
+maquina.LojaPosAscX47,MaquinasLojaAdicionais,,Estação de lentes duplas,Estação de lentes duplas,Dual-Lens Station
+maquina.LojaPosAscX48,MaquinasLojaAdicionais,,Janela de horizonte de vidro,Janela de horizonte de vidro,Glass Horizon Window
+maquina.LojaPosAscM17,MaquinasLojaAdicionais,,Mineradora de entropia dirigida,Mineradora de entropia dirigida,Directed Entropy Miner
+maquina.LojaPosAscF17,MaquinasLojaAdicionais,,Fornalha de gradiente entrópico,Fornalha de gradiente entrópico,Entropic Gradient Furnace
+maquina.LojaPosAscX49,MaquinasLojaAdicionais,,Pente de entropia dirigida,Pente de entropia dirigida,Directed Entropy Comb
+maquina.LojaPosAscX50,MaquinasLojaAdicionais,,Seletor de gradiente entrópico,Seletor de gradiente entrópico,Entropic Gradient Selector
+maquina.LojaPosAscX51,MaquinasLojaAdicionais,,Reator de decaimento curto,Reator de decaimento curto,Short Decay Reactor
+maquina.LojaPosAscM18,MaquinasLojaAdicionais,,Escavadora de decaimento reverso,Escavadora de decaimento reverso,Reverse Decay Excavator
+maquina.LojaPosAscF18,MaquinasLojaAdicionais,,Fornalha de decaimento reverso,Fornalha de decaimento reverso,Reverse Decay Furnace
+maquina.LojaPosAscX52,MaquinasLojaAdicionais,,Cascata de ordenação térmica,Cascata de ordenação térmica,Thermal Ordering Cascade
+maquina.LojaPosAscX53,MaquinasLojaAdicionais,,Câmara de entropia dirigida,Câmara de entropia dirigida,Directed Entropy Chamber
+maquina.LojaPosAscX54,MaquinasLojaAdicionais,,Arco de decaimento reverso,Arco de decaimento reverso,Reverse Decay Arc
+maquina.LojaPosAscM19,MaquinasLojaAdicionais,,Mineradora do núcleo sem tempo,Mineradora do núcleo sem tempo,Timeless Core Miner
+maquina.LojaPosAscF19,MaquinasLojaAdicionais,,Fornalha de ignição atemporal,Fornalha de ignição atemporal,Timeless Ignition Furnace
+maquina.LojaPosAscX55,MaquinasLojaAdicionais,,Lente de fase atemporal,Lente de fase atemporal,Timeless Phase Lens
+maquina.LojaPosAscX56,MaquinasLojaAdicionais,,Prensa do núcleo sem tempo,Prensa do núcleo sem tempo,Timeless Core Press
+maquina.LojaPosAscX57,MaquinasLojaAdicionais,,Crisol de ignição atemporal,Crisol de ignição atemporal,Timeless Ignition Crucible
+maquina.LojaPosAscM20,MaquinasLojaAdicionais,,Escavadora da eternidade,Escavadora da eternidade,Eternity Excavator
+maquina.LojaPosAscF20,MaquinasLojaAdicionais,,Fornalha da eternidade,Fornalha da eternidade,Eternity Furnace
+maquina.LojaPosAscX58,MaquinasLojaAdicionais,,Reator de fase imutável,Reator de fase imutável,Immutable Phase Reactor
+maquina.LojaPosAscX59,MaquinasLojaAdicionais,,Pórtico do último horizonte,Pórtico do último horizonte,Last Horizon Gantry
+maquina.LojaPosAscX60,MaquinasLojaAdicionais,,Modificador da eternidade,Modificador da eternidade,Eternity Upgrader
+config.VolumeEfeitos,Configuracoes,,Volume dos efeitos sonoros,Volume dos efeitos sonoros,Sound effects volume
+msg.indisponivel_estagio_ascensao,MensagensServidor,,Peça indisponível na loja neste estágio de Ascensão.,Peça indisponível na loja neste estágio de Ascensão.,Part unavailable in the shop at this Ascension stage.
+msg.valor_max_digitos,MensagensServidor,,O valor máximo suportado tem até 10000 dígitos.,O valor máximo suportado tem até 10000 dígitos.,"Maximum supported value is up to 10,000 digits."
+config.VolumeInterface,Configuracoes,,Volume da interface,Volume da interface,UI volume

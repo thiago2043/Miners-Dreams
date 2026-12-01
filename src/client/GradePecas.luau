@@ -15,6 +15,7 @@ local Catalogo = require(ReplicatedStorage.Shared.CatalogoMaquinas)
 local AbreviarPadrao = require(ReplicatedStorage.Shared.AbreviarInteiro)
 local AbreviarInteiro = require(script.Parent.FormatarNumero).Inteiro
 local Efeitos = require(ReplicatedStorage.Shared.EfeitosUpgrades)
+local DisponibilidadeLoja = require(ReplicatedStorage.Shared.DisponibilidadeLoja)
 local FichaMaquina = require(script.Parent.FichaMaquina)
 local MiniaturaPeca = require(script.Parent.MiniaturaPeca)
 local Botao = require(script.Parent.Botao)
@@ -237,6 +238,7 @@ local cor = if administrativo then Color3.fromRGB(112,198,255)
 	elseif loja then Color3.fromRGB(40, 238, 146) else Color3.fromRGB(255, 51, 137)
 local self = setmetatable({
 _loja = loja,
+_administrativo = administrativo,
 _cor = cor,
 _ids = ids,
 _modelos = modelosOriginais,
@@ -1233,9 +1235,11 @@ for ordem, id in ordenados do
 local item = self._itens[id]
 local def = Catalogo[id]
 local b = item.Botao:ObterInstancia()
-local podeComprar = not def.Obtencao and inteiroValido(self.Saldo) and inteiroValido(def.Preco) and compararInteiros(self.Saldo, def.Preco) >= 0
+local naLoja = DisponibilidadeLoja(def, self.Ascensoes)
+local podeComprar = self._modo == "Novas" and naLoja and inteiroValido(self.Saldo)
+	and inteiroValido(def.Preco) and compararInteiros(self.Saldo, def.Preco) >= 0
 local disponivel = (item.QuantidadeValor or 0) > 0 or podeComprar
-local possui = true
+local possui = self._administrativo or naLoja
 if not self._loja then
 if self._modo == "Estoque" then
 possui = not item.Pronto or (item.QuantidadeValor or 0) > 0
@@ -1247,7 +1251,7 @@ end
 end
 local bateBusca = termo == "" or item.Busca:find(termo, 1, true) ~= nil or normalizar(Traducao.NomeMaquina(id, def.Nome)):find(termo, 1, true) ~= nil
 local visivel = possui and bateBusca and self:_PertenceCategoria(id) and self:_AtendeFiltrosAvancados(item)
-local guiado = id == self._pecaTutorial and (self._loja or (item.QuantidadeValor or 0) > 0)
+local guiado = id == self._pecaTutorial and (if self._loja then possui else (item.QuantidadeValor or 0) > 0)
 visivel = visivel or guiado
 b.Visible, b.LayoutOrder = visivel, if guiado then 0 else ordem
 item.SeloPrioridade.Visible = visivel and self:_ItemBateAlvoPrioridadeExato(item)
@@ -1348,7 +1352,9 @@ function GradePecas:ObterRevisao() return self.Revisao end
 
 --- Define o saldo atual do jogador para cálculo de peças disponíveis.
 --- @param saldo string?
-function GradePecas:DefinirSaldo(saldo) self.Saldo = saldo end
+function GradePecas:DefinirSaldo(saldo, ascensoes)
+self.Saldo, self.Ascensoes = saldo, ascensoes
+end
 
 --- Registra o callback acionado ao alternar entre "Inventário", "Na plot" e "Não usadas".
 --- @param callback () -> ()

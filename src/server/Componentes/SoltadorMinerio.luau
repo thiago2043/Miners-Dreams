@@ -7,8 +7,8 @@ SoltadorMinerio.__index = SoltadorMinerio
 
 function SoltadorMinerio.new(maquina, configuracao)
   assert(type(configuracao.Saida) == "string" and Minerio.DefinicaoValida(configuracao.Minerio), "Configuracao de soltador invalida.")
-  assert(type(configuracao.Intervalo) == "number" and configuracao.Intervalo >= 1
-    and configuracao.Intervalo < math.huge, "Intervalo deve ser de pelo menos um segundo.")
+  assert(type(configuracao.Intervalo) == "number" and configuracao.Intervalo > 0
+    and configuracao.Intervalo < math.huge, "Intervalo de geração deve ser positivo e finito.")
   local self = setmetatable(Componente.new(maquina, configuracao), SoltadorMinerio)
   self._proximaGeracao = 0
   return self

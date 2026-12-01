@@ -30,8 +30,8 @@ local series = {
 		{"Cascata de quartzo solar", 4, 5, 3, 0xFF84BD, "colmeia", {"rasante", "bobina", "cristal"}, 1},
 	},
 	{
-		{"Escavadora de lastro refratário", 6, 5, 5, 0xB1ACFF, "asa", 2.5},
-		{"Fornalha de poço refratário", 5, 5, 4, 0xC5DAFF, "obelisco"},
+		{"Escavadora de lastro refratário", 6, 5, 4, 0xB1ACFF, "asa", 2.5},
+		{"Fornalha de poço refratário", 5, 5, 3, 0xC5DAFF, "obelisco"},
 		{"Balança de massa facetada", 5, 4, 4, 0x9DB4FF, "satelites", {"prensa", "cristal", "turbina"}, 1},
 		{"Pêndulo de liga lapidada", 4, 5, 4, 0xA9E1FB, "gaiola", {"anel", "bobina", "prensa"}, 1},
 		{"Colisor de espelhos criogênicos", 5, 5, 4, 0xC5A2F5, "trilhos", {"lente", "garra", "portal"}, 2},
@@ -51,8 +51,8 @@ local series = {
 		{"Retificador de antineutrinos", 6, 6, 5, 0xF69ABF, "laminas", {"bobina", "anel", "prensa", "sonda"}, 2},
 	},
 	{
-		{"Escavadora de espelhos convergentes", 6, 7, 6, 0xA7D5FF, "torres", 3.5},
-		{"Fornalha de foco duplo", 7, 5, 5, 0xBDE8FE, "arco"},
+		{"Escavadora de espelhos convergentes", 6, 7, 4, 0xA7D5FF, "torres", 3.5},
+		{"Fornalha de foco duplo", 7, 5, 4, 0xBDE8FE, "arco"},
 		{"Colimador de vidro esférico", 5, 5, 4, 0xB8F0FF, "laminas", {"lente", "jato", "cristal"}, 1},
 		{"Estação de foco coaxial", 6, 5, 5, 0xDCC4FF, "gaiola", {"sonda", "lente", "portal", "cristal"}, 2},
 		{"Janela de refração concêntrica", 7, 4, 5, 0x9DFADF, "trilhos", {"garra", "lente", "anel", "portal"}, 1},

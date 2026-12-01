@@ -262,13 +262,6 @@ function ServicoConstrucao:_CriarMaquina(jogador, terreno, maquinas, destino, re
 	if totalRecebido ~= nil then maquina:SetAttribute("TotalRecebido", totalRecebido) end
 	PersonalizacaoMaquina.new(registro.Modificacoes):Publicar(maquina)
 
-	-- O vinculo conserva a identidade do registro dentro do perfil. Recolhimento e sincronizacao localizam essa
-	-- mesma unidade, sem procurar somente pelo nome do modelo.
-	self._registrosPorMaquina[maquina] = {
-		registro = registro,
-		jogador = donoPlot,
-	}
-
 	for _, parte in maquina:GetDescendants() do
 		if parte:IsA("BasePart") then
 			parte.Anchored = true
@@ -278,6 +271,7 @@ function ServicoConstrucao:_CriarMaquina(jogador, terreno, maquinas, destino, re
 	-- So publica o clone na pasta Maquinas depois de configurar atributos, ancoragem e pose. A Fabrica encontra
 	-- esse modelo na proxima atualizacao e monta seus comportamentos.
 	maquina:PivotTo(destino)
+	self._registrosPorMaquina[maquina] = { registro = registro, jogador = donoPlot }
 	maquina.Parent = maquinas
 
 	return maquina
@@ -928,50 +922,6 @@ if not copia or copia.Token ~= token then
 return false, "Copia de grupo nao esta mais disponivel."
 end
 
--- Se for colocação de um Blueprint e houver peças na plot que precisam ser reaproveitadas ou vendidas para caber/pagar:
-if copia.BlueprintId and type(pedidos) == "table" and #pedidos == #copia.Pecas then
-local dados, terreno, _, maquinas, donoPlot = contexto(jogador)
-if dados and terreno and maquinas and donoPlot then
-local avaliacao = dados.AvaliarLiquidezBlueprint and dados:AvaliarLiquidezBlueprint(copia.Pecas)
-local existentes = {}
-for _, m in maquinas:GetChildren() do
-local v = self._registrosPorMaquina[m]
-if v and v.jogador == donoPlot then
-table.insert(existentes, m)
-end
-end
-if #existentes > 0 and avaliacao and avaliacao.PodePagarTudo then
-local podeRetirar = DataManager.PodeExecutarCoop(jogador, "Retirar")
-local podeVender = DataManager.PodeExecutarCoop(jogador, "Vender")
-local precisaVender = #avaliacao.RegistrosVendaveisNaoUsados > 0 and avaliacao.PrecisaVenderPlot
-if podeRetirar and (not precisaVender or podeVender) then
-self:Sincronizar(donoPlot)
-local devolucoes, vendas = {}, {}
-for _, m in existentes do
-local reg = self._registrosPorMaquina[m].registro
-if not avaliacao.RegistrosParaRecolher[reg] and precisaVender then
-table.insert(vendas, reg)
-else
-local okCap, mods = pcall(function()
-return PersonalizacaoMaquina.DoModelo(m):Capturar(m, self._modelos[reg.MaquinaId].Modelo):ObterDados()
-end)
-if not okCap then mods = reg.Modificacoes or {} end
-table.insert(devolucoes, { Registro = reg, Modificacoes = mods })
-end
-end
-if dados:LiquidarPlotParaBlueprint(devolucoes, vendas) then
-for _, m in existentes do
-self._registrosPorMaquina[m] = nil
-m:Destroy()
-end
-local pastaMinerios = terreno:FindFirstChild("Minerios")
-if pastaMinerios then pastaMinerios:ClearAllChildren() end
-end
-end
-end
-end
-end
-
 local ok, msg, colocadas = self:_ColocarCaptura(jogador, copia, pedidos)
 if ok and copia.BlueprintId and type(pedidos) == "table" and pedidos[1] and typeof(pedidos[1].Minimo) == "Vector3" then
 local dadosAtivos = DataManager.ObterDadosAtivos(jogador)
@@ -1020,31 +970,7 @@ local copia = self._copias[jogador]
 	return self:_ColocarCaptura(jogador, {Pecas=pecas}, pedidos)
 end
 
--- Copias e linhas compartilham a validacao, a colocacao parcial e a recuperacao de falhas internas.
-function ServicoConstrucao:_ColocarCaptura(jogador, copia, pedidos)
-	if type(pedidos) ~= "table" then
-		return false, "Destinos da copia invalidos."
-	end
-	local quantidade = 0
-	for indice in pedidos do
-		if type(indice) ~= "number" or indice % 1 ~= 0 or indice < 1 or indice > #copia.Pecas then
-			return false, "Destinos da copia invalidos."
-		end
-		quantidade += 1
-	end
-	if quantidade ~= #copia.Pecas or #pedidos ~= #copia.Pecas then
-		return false, "Destinos da copia invalidos."
-	end
-	for indice = 1, quantidade do
-		if pedidos[indice] == nil then return false, "Destinos da copia invalidos." end
-	end
-	if not self:_PermitirPedido(jogador, quantidade) then
-		return false, "Muitas pecas para colocar agora. Aguarde um instante."
-	end
-	if not self:Restaurar(jogador) then return false, "Seus dados ou seu terreno ainda nao estao disponiveis." end
-	local dados, terreno, piso, maquinas = contexto(jogador)
-	if not dados then return false, "Terreno indisponivel." end
-
+local function prepararAlvosCopia(self, copia, pedidos, piso, maquinas, ignorar)
 	local alvos = {}
 	for indice, pedido in pedidos do
 		if type(pedido) ~= "table" then
@@ -1063,7 +989,7 @@ function ServicoConstrucao:_ColocarCaptura(jogador, copia, pedidos)
 			for _, alvo in alvos do liberarModelo(alvo.DadosModelo) end
 			return false, "Configuracao de uma peca invalida."
 		end
-		local destino, erroDestino = destinoLivre(piso, maquinas, minimo, rotacao, dadosModelo)
+		local destino, erroDestino = destinoLivre(piso, maquinas, minimo, rotacao, dadosModelo, ignorar)
 		local _, ocupado = dadosModelo.Volume:Calcular(rotacao)
 		if not destino then
 			liberarModelo(dadosModelo)
@@ -1102,13 +1028,99 @@ function ServicoConstrucao:_ColocarCaptura(jogador, copia, pedidos)
 			Destino = destino, DadosModelo = dadosModelo, Registro = registro,
 		})
 	end
+	return true, nil, alvos
+end
+
+local function prepararTrocaBlueprint(self, jogador, dono, dados, maquinas, pecas, automatica)
+	if self:TemMovimentoNaPlot(dono) then return nil end
+	local avaliacao = dados:AvaliarLiquidezBlueprint(pecas)
+	if not avaliacao or not avaliacao.PodePagarTudo then return nil end
+
+	local venderExcedentes = automatica or avaliacao.PrecisaVenderPlot
+	if not automatica and (not DataManager.PodeExecutarCoop(jogador, "Retirar")
+		or (venderExcedentes and not DataManager.PodeExecutarCoop(jogador, "Vender")))
+	then return nil end
+
+	local troca = { Devolucoes = {}, Vendas = {}, Modelos = {} }
+	for _, modelo in maquinas:GetChildren() do
+		local vinculo = self._registrosPorMaquina[modelo]
+		if not vinculo or vinculo.jogador ~= dono then continue end
+		local registro = vinculo.registro
+		troca.Modelos[modelo] = true
+		if venderExcedentes and not avaliacao.RegistrosParaRecolher[registro] then
+			table.insert(troca.Vendas, registro)
+		else
+			local ok, mods = pcall(function()
+				return PersonalizacaoMaquina.DoModelo(modelo):Capturar(modelo, self._modelos[registro.MaquinaId].Modelo):ObterDados()
+			end)
+			table.insert(troca.Devolucoes, { Registro = registro, Modificacoes = if ok then mods else registro.Modificacoes })
+		end
+	end
+	return if automatica or next(troca.Modelos) then troca else nil
+end
+
+-- Copias e linhas compartilham a validacao, a colocacao parcial e a recuperacao de falhas internas.
+function ServicoConstrucao:_ColocarCaptura(jogador, copia, pedidos, modoAuto)
+	if type(pedidos) ~= "table" then
+		return false, "Destinos da copia invalidos."
+	end
+	local quantidade = 0
+	for indice in pedidos do
+		if type(indice) ~= "number" or indice % 1 ~= 0 or indice < 1 or indice > #copia.Pecas then
+			return false, "Destinos da copia invalidos."
+		end
+		quantidade += 1
+	end
+	if quantidade ~= #copia.Pecas or #pedidos ~= #copia.Pecas then
+		return false, "Destinos da copia invalidos."
+	end
+	for indice = 1, quantidade do
+		if pedidos[indice] == nil then return false, "Destinos da copia invalidos." end
+	end
+	if not modoAuto and not self:_PermitirPedido(jogador, quantidade) then
+		return false, "Muitas pecas para colocar agora. Aguarde um instante."
+	end
+	if not self:Restaurar(jogador) then return false, "Seus dados ou seu terreno ainda nao estao disponiveis." end
+	local dados, terreno, piso, maquinas, dono = contexto(jogador)
+	if not dados then return false, "Terreno indisponivel." end
+
+	local troca
+	if modoAuto == "Dinheiro" then
+		troca = prepararTrocaBlueprint(self, jogador, dono, dados, maquinas, copia.Pecas, true)
+		if not troca then
+			return false, "Saldo, estoque ou plot insuficientes para substituir a fábrica."
+		end
+	end
+
+	local ok, erro, alvos = prepararAlvosCopia(self, copia, pedidos, piso, maquinas, troca and troca.Modelos)
+	if not ok then return false, erro end
+	if troca and #alvos ~= quantidade then
+		for _, alvo in alvos do liberarModelo(alvo.DadosModelo) end
+		return false, "O blueprint inteiro precisa caber na plot."
+	end
+	if copia.BlueprintId and not modoAuto then
+		local liquidezAtual = dados:AvaliarLiquidezBlueprint(copia.Pecas, true)
+		if #alvos ~= quantidade or not liquidezAtual or not liquidezAtual.PodePagarTudo then
+			local proposta = prepararTrocaBlueprint(self, jogador, dono, dados, maquinas, copia.Pecas, false)
+			if proposta then
+				local validou, _, substitutos = prepararAlvosCopia(self, copia, pedidos, piso, maquinas, proposta.Modelos)
+				if validou and #substitutos == quantidade then
+					for _, alvo in alvos do liberarModelo(alvo.DadosModelo) end
+					troca, alvos = proposta, substitutos
+				elseif validou then
+					for _, alvo in substitutos do liberarModelo(alvo.DadosModelo) end
+				end
+			end
+		end
+	end
 	if #alvos == 0 then return false, "Nenhuma posicao esta livre no terreno." end
 
 	local criadas = {}
+	local pastaCriacao = if troca then nil else maquinas
 	local criacaoValida = pcall(function()
 		for _, alvo in alvos do
 			table.insert(criadas, self:_CriarMaquina(
-				jogador, terreno, maquinas, alvo.Destino, alvo.Registro, alvo.DadosModelo,
+				jogador, terreno, pastaCriacao, alvo.Destino, alvo.Registro, alvo.DadosModelo,
 				alvo.Minimo, alvo.Rotacao
 			))
 		end
@@ -1121,11 +1133,20 @@ function ServicoConstrucao:_ColocarCaptura(jogador, copia, pedidos)
 
 	local registros = {}
 	for _, alvo in alvos do table.insert(registros, alvo.Registro) end
-	local sucesso, mensagem, registrosAceitos = dados:RegistrarColocacoes(registros)
+	local sucesso, mensagem, registrosAceitos = dados:RegistrarColocacoes(registros, troca)
 	if not sucesso then
 		for _, maquina in criadas do self._registrosPorMaquina[maquina] = nil; maquina:Destroy() end
 		for _, alvo in alvos do liberarModelo(alvo.DadosModelo) end
 		return false, mensagem
+	end
+	if troca then
+		for modelo in troca.Modelos do
+			self._registrosPorMaquina[modelo] = nil
+			modelo:Destroy()
+		end
+		local minerios = terreno:FindFirstChild("Minerios")
+		if minerios then minerios:ClearAllChildren() end
+		for _, maquina in criadas do maquina.Parent = maquinas end
 	end
 	local aceitos, colocadas = {}, {}
 	for _, registro in registrosAceitos do aceitos[registro] = true end
@@ -1134,6 +1155,7 @@ function ServicoConstrucao:_ColocarCaptura(jogador, copia, pedidos)
 		else self._registrosPorMaquina[maquina] = nil; maquina:Destroy() end
 	end
 for _, alvo in alvos do liberarModelo(alvo.DadosModelo) end
+  if modoAuto then return true, mensagem, colocadas end
   local pecasHistorico = {}
   for _, registro in registrosAceitos do
     table.insert(pecasHistorico, {
@@ -1439,10 +1461,11 @@ end
 -- Atualiza os registros com o estado das pecas antes do salvamento, incluindo diferencas visuais e de configuracao.
 -- Percorre os modelos vinculados ao jogador e captura suas diferencas atuais nos registros do perfil. Uma
 -- captura invalida gera aviso e nao substitui as diferencas por dados vazios.
-function ServicoConstrucao:Sincronizar(jogador)
+function ServicoConstrucao:Sincronizar(jogador, somenteProprio)
+	local dono = if somenteProprio then jogador else donoEfetivo(jogador)
 	for maquina, vinculo in self._registrosPorMaquina do
-		if vinculo.jogador ~= donoEfetivo(jogador) or not maquina.Parent
-			or maquina:GetAttribute("DonoUserId") ~= donoEfetivo(jogador).UserId
+		if vinculo.jogador ~= dono or not maquina.Parent
+			or maquina:GetAttribute("DonoUserId") ~= dono.UserId
 		then continue end
 		local sucesso, personalizacao = pcall(function()
 			return PersonalizacaoMaquina.DoModelo(maquina):Capturar(maquina, self._modelos[vinculo.registro.MaquinaId].Modelo)
@@ -1721,7 +1744,8 @@ end
 
 --- Método público LPOO (ServicoConstrucao:LimparJogador).
 function ServicoConstrucao:LimparJogador(jogador)
-  self:Sincronizar(jogador)
+  if donoEfetivo(jogador) ~= jogador then self:LimparVisitanteCoop(jogador) end
+  self:Sincronizar(jogador, true)
   self._copias[jogador] = nil
   self._copiasGrupo[jogador] = nil
   self._historicoCopias[jogador] = nil
@@ -1739,7 +1763,7 @@ function ServicoConstrucao:LimparJogador(jogador)
     end
   end
 	for maquina, vinculo in self._registrosPorMaquina do
-		if vinculo.jogador == donoEfetivo(jogador) then
+		if vinculo.jogador == jogador then
 			self._registrosPorMaquina[maquina] = nil
 		end
 	end
@@ -2278,16 +2302,19 @@ if type(item) ~= "table" then return false, "Peça de blueprint inválida." end
 local defCat = CatalogoMaquinas[item.MaquinaId]
 local defMod = self._modelos[item.MaquinaId]
 local desloc, matriz = item.DeslocamentoInicial, item.RotacaoInicial
-item.Modificacoes = item.Modificacoes or {}; if not defCat or not defMod or type(item.Modificacoes) ~= "table"
+local modificacoes = item.Modificacoes or {}
+if not defCat or not defMod or type(modificacoes) ~= "table"
 or type(desloc) ~= "table" or #desloc ~= 3
 or type(matriz) ~= "table" or #matriz ~= 9
 then
 return false, "Dados de peça inválidos."
 end
+for i = 1, 3 do if not finito(desloc[i]) then return false, "Deslocamento inválido." end end
+for i = 1, 9 do if not finito(matriz[i]) then return false, "Rotação inválida." end end
 local rotacao = RotacaoConstrucao.ValidarNaGrade(CFrame.new(0, 0, 0, table.unpack(matriz)), defCat)
 if not rotacao then return false, "Rotação de peça inválida." end
 local okMod, mods = pcall(function()
-return PersonalizacaoMaquina.new(item.Modificacoes):ObterDados()
+return PersonalizacaoMaquina.new(modificacoes):ObterDados()
 end)
 if not okMod then return false, "Personalização inválida." end
 local okPrep, preparado = pcall(self._PrepararModelo, self, item.MaquinaId, mods, rotacao)
@@ -2326,7 +2353,8 @@ return cabeTudo, pedidos
 end
 
 local pedidosFinais = nil
-if type(blueprint.AncoraMinimo) == "table" and #blueprint.AncoraMinimo == 3 then
+if type(blueprint.AncoraMinimo) == "table" and #blueprint.AncoraMinimo == 3
+and finito(blueprint.AncoraMinimo[1]) and finito(blueprint.AncoraMinimo[2]) and finito(blueprint.AncoraMinimo[3]) then
 local ancSalva = Vector3.new(
 math.round(blueprint.AncoraMinimo[1] / passo) * passo,
 math.round(blueprint.AncoraMinimo[2] / passo) * passo,
@@ -2353,133 +2381,15 @@ local compTotal = maxZ - minZ
 local alvoMinX = math.max(0, math.floor(((piso.Size.X - largTotal) * 0.5) / passo) * passo)
 local alvoMinZ = math.max(0, math.floor(((piso.Size.Z - compTotal) * 0.5) / passo) * passo)
 local ancCentral = Vector3.new(alvoMinX - minX, 0 - minY, alvoMinZ - minZ)
-local _, pedidosCentrais = gerarPedidosParaAncora(ancCentral)
+local coube, pedidosCentrais = gerarPedidosParaAncora(ancCentral)
+if recolherPlotAntes and not coube then return false, "O blueprint inteiro precisa caber na plot." end
 pedidosFinais = pedidosCentrais
 end
 
--- 2. Se solicitado (gatilho de dinheiro), reaproveitar peças necessárias da plot e vender as peças não usadas
-if recolherPlotAntes then
-self:Sincronizar(dono)
-local avaliacao = dados:AvaliarLiquidezBlueprint(blueprint.Pecas)
-if not avaliacao or not avaliacao.PodePagarTudo then
-return false, "Saldo e valor das peças na plot ainda são insuficientes para colocar o blueprint."
-end
-local existentes = {}
-for _, modelo in maquinas:GetChildren() do
-local vinculo = self._registrosPorMaquina[modelo]
-if vinculo and vinculo.jogador == dono then
-table.insert(existentes, modelo)
-end
-end
-if #existentes > 0 then
-local devolucoes, vendas = {}, {}
-for _, m in existentes do
-local reg = self._registrosPorMaquina[m].registro
-if not avaliacao.RegistrosParaRecolher[reg] then
-table.insert(vendas, reg)
-else
-local okCap, mods = pcall(function()
-return PersonalizacaoMaquina.DoModelo(m):Capturar(m, self._modelos[reg.MaquinaId].Modelo):ObterDados()
-end)
-if not okCap then mods = reg.Modificacoes or {} end
-table.insert(devolucoes, { Registro = reg, Modificacoes = mods })
-end
-end
-local okLiq, msgLiq = dados:LiquidarPlotParaBlueprint(devolucoes, vendas)
-if not okLiq then return false, msgLiq end
-for _, m in existentes do
-self._registrosPorMaquina[m] = nil
-m:Destroy()
-end
-end
-local pastaMinerios = terreno:FindFirstChild("Minerios")
-if pastaMinerios then pastaMinerios:ClearAllChildren() end
-end
-
--- 3. Construir as peças do blueprint na plot usando estoque + saldo do dono
-local alvos = {}
-for indice, pedido in pedidosFinais do
-local p = pecasPrep[indice]
-local okPrep, dadosModelo = pcall(self._PrepararModelo, self, p.MaquinaId, p.Modificacoes, pedido.Rotacao)
-if not okPrep then continue end
-local destino = destinoLivre(piso, maquinas, pedido.Minimo, pedido.Rotacao, dadosModelo)
-if not destino then
-liberarModelo(dadosModelo)
-continue
-end
-local sobrepoe = false
-local maximo = pedido.Minimo + p.Ocupado
-local erro = Geometria.Tolerancia
-for _, ant in alvos do
-local a, b = ant.Minimo, ant.Minimo + ant.Ocupado
-if pedido.Minimo.X < b.X - erro and maximo.X > a.X + erro
-and pedido.Minimo.Y < b.Y - erro and maximo.Y > a.Y + erro
-and pedido.Minimo.Z < b.Z - erro and maximo.Z > a.Z + erro
-then
-sobrepoe = true
-break
-end
-end
-if sobrepoe then
-liberarModelo(dadosModelo)
-continue
-end
-local comp = { pedido.Rotacao:GetComponents() }
-local registro = {
-MaquinaId = p.MaquinaId,
-Posicao = { pedido.Minimo.X, pedido.Minimo.Y, pedido.Minimo.Z },
-Rotacao = { table.unpack(comp, 4, 12) },
-InclinacaoGrade = if dadosModelo.Modelo:GetAttribute("InclinacaoEsteira") then true else nil,
-Modificacoes = if next(p.Modificacoes) then PersonalizacaoMaquina.new(p.Modificacoes):ObterDados() else nil,
-}
-table.insert(alvos, {
-Minimo = pedido.Minimo,
-Rotacao = pedido.Rotacao,
-Ocupado = p.Ocupado,
-Destino = destino,
-DadosModelo = dadosModelo,
-Registro = registro,
-})
-end
-
-if #alvos == 0 then
-return false, "Nenhuma peça do blueprint pôde ser encaixada na plot."
-end
-
-local criadas = {}
-local okCriacao = pcall(function()
-for _, alvo in alvos do
-table.insert(criadas, self:_CriarMaquina(dono, terreno, maquinas, alvo.Destino, alvo.Registro, alvo.DadosModelo, alvo.Minimo, alvo.Rotacao))
-end
-end)
-if not okCriacao then
-for _, m in criadas do self._registrosPorMaquina[m] = nil; m:Destroy() end
-for _, alvo in alvos do liberarModelo(alvo.DadosModelo) end
-return false, "Falha ao instanciar peças do blueprint automático."
-end
-
-local registros = {}
-for _, alvo in alvos do table.insert(registros, alvo.Registro) end
-local okReg, msgReg, aceitosLista = dados:RegistrarColocacoes(registros)
-if not okReg then
-for _, m in criadas do self._registrosPorMaquina[m] = nil; m:Destroy() end
-for _, alvo in alvos do liberarModelo(alvo.DadosModelo) end
-return false, msgReg
-end
-
-local aceitosMapa, colocadas = {}, 0
-for _, r in aceitosLista do aceitosMapa[r] = true end
-for i, m in criadas do
-if aceitosMapa[alvos[i].Registro] then
-colocadas += 1
-else
-self._registrosPorMaquina[m] = nil
-m:Destroy()
-end
-end
-for _, alvo in alvos do liberarModelo(alvo.DadosModelo) end
-
-return true, string.format("Blueprint \"%s\" iniciada (%d/%d peças).", blueprint.Nome, colocadas, #pecasPrep), colocadas
+local modoAuto = if recolherPlotAntes then "Dinheiro" else "Renascimento"
+local ok, mensagem, colocadas = self:_ColocarCaptura(dono, {Pecas = pecasPrep}, pedidosFinais, modoAuto)
+if not ok then return false, mensagem end
+return true, string.format("Blueprint \"%s\" iniciada (%d/%d peças).", blueprint.Nome, #colocadas, #pecasPrep), #colocadas
 end
 
 function ServicoConstrucao:IniciarBlueprintRenascimento(dono)

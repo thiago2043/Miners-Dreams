@@ -6,6 +6,7 @@ local Abreviar = require(script.Parent.FormatarNumero).Inteiro
 local Ficha = require(script.Parent.FichaMaquina)
 local Raridades = require(script.Parent.Raridades)
 local Janela = require(script.Parent.PainelProgressao)
+local Sons = require(script.Parent.SonsJogo)
 
 local Painel = {}
 Painel.__index = Painel
@@ -202,9 +203,10 @@ function Painel:Fabricar()
 		if self._destruido or self._enviando or self._id ~= id or not self._navegacao:Contem("Craft") then return end
 		self._enviando, self._resposta.Text = true, ""
 		self:Atualizar()
-		local comunicou, _, mensagem = pcall(self._rede.fetch, self._rede, "Fabricar", id, ciclo, estoque)
+		local comunicou, sucesso, mensagem = pcall(self._rede.fetch, self._rede, "Fabricar", id, ciclo, estoque)
 		if self._destruido then return end
 		self._enviando = false
+		Sons.Tocar(if comunicou and sucesso == true and type(mensagem) == "string" then (if item.Raridade == "Convergente" then "CraftConvergente" else "Craft") else "Recusa")
 		self._resposta.Text = if comunicou and type(mensagem) == "string" then mensagem else "Falha de comunicação. Confira seu inventário."
 		self:Atualizar()
 	end, aviso)

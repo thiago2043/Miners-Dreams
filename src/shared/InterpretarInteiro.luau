@@ -1,4 +1,6 @@
 local InteiroGrande = require(script.Parent.InteiroGrande)
+local maxDigitos = 10000
+local erroLimite = "O valor máximo suportado tem até " .. maxDigitos .. " dígitos."
 
 local sufixos = { "", "K", "M", "B", "T", "Qd", "Qn", "Sx", "Sp", "O", "N" }
 local unidades = { "", "U", "D", "T", "Qa", "Qi", "Sx", "Sp", "O", "N" }
@@ -22,10 +24,12 @@ local digitos = parteInt .. parteFrac
 local zerosFaltam = exp - #parteFrac
 local resultado
 if zerosFaltam >= 0 then
-if #digitos + zerosFaltam > 309 then
-return nil, "O valor máximo suportado tem até 309 dígitos."
+digitos = digitos:gsub("^0+", "")
+if digitos == "" then return nil, "O valor deve ser maior que zero." end
+if #digitos + zerosFaltam > maxDigitos then
+return nil, erroLimite
 end
-resultado = (digitos .. string.rep("0", zerosFaltam)):gsub("^0+", "")
+resultado = digitos .. string.rep("0", zerosFaltam)
 else
 local corte = #digitos + zerosFaltam
 resultado = if corte > 0 then digitos:sub(1, corte):gsub("^0+", "") else ""
@@ -33,8 +37,8 @@ end
 if resultado == "" then
 return nil, "O valor deve ser maior que zero."
 end
-if #resultado > 309 or not InteiroGrande.eValido(resultado) then
-return nil, "O valor máximo suportado tem até 309 dígitos."
+if #resultado > maxDigitos or not InteiroGrande.eValido(resultado) then
+return nil, erroLimite
 end
 return resultado, nil
 end
@@ -50,6 +54,7 @@ end
 if type(entrada) ~= "string" then
 return nil, "Valor inválido."
 end
+if #entrada > maxDigitos * 2 then return nil, erroLimite end
 
 local limpo = entrada:gsub("%s+", ""):gsub("^%$", "")
 if limpo == "" then
@@ -67,15 +72,15 @@ end
 if limpo:match("^%d+$") then
 local res = limpo:gsub("^0+", "")
 if res == "" then return nil, "Informe um valor maior que zero." end
-if #res > 309 then return nil, "O valor máximo suportado tem até 309 dígitos." end
+if #res > maxDigitos then return nil, erroLimite end
 return res, nil
 end
 
 local intSci, fracSci, expSci = limpo:match("^(%d+)%.?(%d*)[eE]%+?(%d+)$")
 if intSci and expSci then
 local exp = tonumber(expSci)
-if not exp or exp > 308 then
-return nil, "Expoente máximo permitido é 308."
+if not exp or exp > maxDigitos + #fracSci then
+return nil, erroLimite
 end
 return montarComExpoente(intSci, fracSci or "", exp)
 end

@@ -16,7 +16,8 @@ local function perto(a, b) return math.abs(a - b) < .001 end
 local function naGrade(v) return perto(v / bloco, math.round(v / bloco)) end
 
 for _, item in catalogo do
-	if not item.Obtencao and inteiro.menor(precoAtual, item.Preco) then precoAtual = item.Preco end
+	if not item.Obtencao and not item.AntesDaAscensao and not item.AscensoesMinimas
+		and inteiro.menor(precoAtual, item.Preco) then precoAtual = item.Preco end
 end
 assert(precoAtual == "1" .. string.rep("0", 147), "Maior preço da loja atual mudou")
 assert(#itens == 100 and #fs.readDir(pasta .. "/assets") == 100)
@@ -33,7 +34,7 @@ for i, item in itens do
 	local modelo = r.deserializeModel(fs.readFile(item.arquivo))[1]
 	local copia = grupos[item.serie]:FindFirstChild(id)
 	assert(modelo.Name == id and copia and item.serie == math.ceil(i/10), id)
-	assert(not ids[id] and not codigos[item.codigo] and not catalogo[id], id)
+	assert(not ids[id] and not codigos[item.codigo] and catalogo[id].CodigoVisual == item.codigo, id)
 	ids[id], codigos[item.codigo] = true, true
 	contagens[item.categoria] += 1
 	assert(item.preco == "1" .. string.rep("0", item.expoente) and inteiro.menor(anterior, item.preco), id)
@@ -64,15 +65,21 @@ for i, item in itens do
 	assinaturas[assinatura] = id
 	if item.categoria == "Mineradoras" then
 		local origem = modelo.PrimaryPart.CFrame * modelo.PrimaryPart.SaidaMinerio.CFrame
+		local zSaida = origem.Z - caixa.CFrame.Z
 		assert(perto(origem.X, 0) and origem.Y > 1 and origem.Y < h, id)
-		assert(origem.Z > d/2 and naGrade(origem.Z-d/2-bloco/2) and origem.Z+d/2 < 12*bloco, id)
+		assert(zSaida > d/2 and zSaida+d/2 < 12*bloco, id)
+		if modelo:GetAttribute("EscalaUniforme") then
+			assert(perto((zSaida-d/2)/bloco,modelo:GetAttribute("AvancoSaidaBlocos")), id)
+		else
+			assert(naGrade(zSaida-d/2-bloco/2), id)
+		end
 	else
 		local fornalha = item.categoria == "Fornalhas"
 		local leito = if fornalha then modelo.BandejaEntrada else modelo.Correia
 		local pos = leito.CFrame.Position
 		local topo = pos.Y + leito.Size.Y/2
 		assert(leito.CanCollide and leito.Size.X == bloco*2 and perto(topo, bloco*(1.25/4 + (item.nivel or 0))), id)
-		assert(naGrade(pos.X - leito.Size.X/2 + w/2) and perto(pos.Z - leito.Size.Z/2, -d/2), id)
+		assert(naGrade(pos.X - leito.Size.X/2 + w/2) and perto(pos.Z - caixa.CFrame.Z - leito.Size.Z/2, -d/2), id)
 		if fornalha then
 			local sensor = modelo.SensorEntrada
 			assert(leito.Size.Z == bloco*2 and sensor.Size.Z == bloco*2 and sensor.Size.X == bloco*2, id)

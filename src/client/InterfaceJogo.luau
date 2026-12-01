@@ -94,6 +94,10 @@ table.insert(self._conexoes, RunService.RenderStepped:Connect(function()
 local tHud = MonitorRecursos.Iniciar()
 self:_AtualizarMenuPeca()
 self:_AtualizarEditorElevador()
+if self._inventarioAlterado then
+self._inventarioAlterado, self._resumoPlotAlterado, self._saldoInventarioAlterado = false, false, false
+self:AtualizarInventario()
+end
 if self._resumoPlotAlterado then
 self._resumoPlotAlterado=false
 for _,painel in self._paineis do painel:Atualizar() end
@@ -114,7 +118,7 @@ end
 	-- uma consulta repetida a cada quadro.
 	table.insert(self._conexoes, jogador:GetAttributeChangedSignal("Dinheiro"):Connect(function() self:AtualizarDinheiro() end))
 	table.insert(self._conexoes,jogador:GetAttributeChangedSignal("DinheiroRecebido"):Connect(function()
-		self._painelMoedas:AtualizarRecebimentos(jogador:GetAttribute("DinheiroRecebido"))
+		self._painelMoedas:AtualizarRecebimentos(jogador:GetAttribute("DinheiroRecebido"), jogador:GetAttribute("CoopDonoUserId"))
 	end))
 	table.insert(self._conexoes, jogador:GetAttributeChangedSignal("GanhosPorSegundo"):Connect(function()
 		self._painelMoedas:AtualizarTaxa(jogador:GetAttribute("GanhosPorSegundo"))
@@ -129,6 +133,7 @@ end
 	for _, atributo in { "Reencarnacoes", "Vidas", "Ascensoes", "Transicoes", "GeracaoProgresso" } do
 		table.insert(self._conexoes, jogador:GetAttributeChangedSignal(atributo):Connect(function() self._paineisProgressao.Prestigio:Atualizar() end))
 	end
+	table.insert(self._conexoes, jogador:GetAttributeChangedSignal("Ascensoes"):Connect(function() self._inventarioAlterado = true end))
 	for _, atributo in { "TutorialModo", "TutorialEtapa" } do
 		table.insert(self._conexoes, jogador:GetAttributeChangedSignal(atributo):Connect(function() self._paineisProgressao.Tutorial:Atualizar() end))
 	end
@@ -139,14 +144,14 @@ end
 	end
 	for id in Catalogo do
 		for _, prefixo in { "Inventario_", "ConfiguracaoInventario_" } do
-			table.insert(self._conexoes, jogador:GetAttributeChangedSignal(prefixo .. id):Connect(function() self:AtualizarInventario() end))
+			table.insert(self._conexoes, jogador:GetAttributeChangedSignal(prefixo .. id):Connect(function() self._inventarioAlterado = true end))
 		end
 	end
 	table.insert(self._conexoes, construcao.Navegacao.Alterado:Connect(function() self:AtualizarInventario() end))
 	-- Faz a primeira leitura agora, pois os atributos podem ter chegado antes de os ouvintes serem conectados.
 	-- Depois disso, os eventos mantem a tela atualizada.
 	self:AtualizarDinheiro()
-	self._painelMoedas:AtualizarRecebimentos(jogador:GetAttribute("DinheiroRecebido"))
+	self._painelMoedas:AtualizarRecebimentos(jogador:GetAttribute("DinheiroRecebido"), jogador:GetAttribute("CoopDonoUserId"))
 	self._painelMoedas:AtualizarTaxa(jogador:GetAttribute("GanhosPorSegundo"))
 	self:AtualizarInventario()
 	return self

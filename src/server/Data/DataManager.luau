@@ -20,6 +20,8 @@ if dados.AutoBlueprintAtiva and not dados:AutoBlueprintAtiva() then
 dados._verificarAutoBlueprintDinheiro = false
 return
 end
+local agora = os.clock()
+if dados._proximaTentativaAutoBlueprint and agora < dados._proximaTentativaAutoBlueprint then return end
 local escolhida, idsAtingidos, temFutura = dados:ObterBlueprintAutoDinheiroPendente()
 if not escolhida then
 if not temFutura then
@@ -32,11 +34,15 @@ if not Construcao or not Construcao.AplicarBlueprintAutomatico then return end
 if Construcao.TemMovimentoNaPlot and Construcao.TemMovimentoNaPlot(jogador) then
 return -- Aguarda o próximo segundo até o jogador soltar a peça em movimento
 end
+dados._proximaTentativaAutoBlueprint = agora + 5
+local executou, sucesso = pcall(Construcao.AplicarBlueprintAutomatico, jogador, escolhida.Id, true)
+if executou and sucesso then
 dados:MarcarBlueprintsAutoExecutados(idsAtingidos)
-if not temFutura then
-dados._verificarAutoBlueprintDinheiro = false
+dados._verificarAutoBlueprintDinheiro = temFutura
+dados._proximaTentativaAutoBlueprint = nil
+elseif not executou then
+warn("Falha na aplicação de blueprint automático: " .. tostring(sucesso))
 end
-Construcao.AplicarBlueprintAutomatico(jogador, escolhida.Id, true)
 end
 
 function DataManager.PublicarRecebimentos()
