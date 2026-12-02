@@ -96,7 +96,7 @@ function Migracao.Preparar(dados)
 assert(type(dados) == "table", "Perfil invalido.")
 local novo = {}
 for chave, valor in dados do
-if Template[chave] ~= nil or chave == "BackupGrade4" or chave == "BackupHitboxes" or chave == "BackupHitboxesV2" or chave == "BackupHitboxesV3" or chave == "BackupHitboxesV4" or chave == "BackupHitboxesV5" or chave == "BackupHitboxesV6" then
+if Template[chave] ~= nil or chave == "BackupGrade4" or chave == "BackupHitboxes" or chave == "BackupHitboxesV2" or chave == "BackupHitboxesV3" or chave == "BackupHitboxesV4" or chave == "BackupHitboxesV5" or chave == "BackupHitboxesV6" or chave == "BackupHitboxesV7" then
 novo[chave] = copiar(valor)
 end
 end

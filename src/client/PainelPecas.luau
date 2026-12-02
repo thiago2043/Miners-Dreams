@@ -63,7 +63,7 @@ self._grupo.Position = UDim2.new(0, 0, 0, 0)
 self._grupo.Size = UDim2.fromScale(1, 1)
 self._grupo.BackgroundTransparency = 1
 self._grupo.Active = false
-self._grupo.Parent = pai
+self._grupo.Parent = conteinerJanelas
 
 self._ids = {}
 for id, item in Catalogo do
@@ -204,10 +204,19 @@ end
 local nav, agora = self._construcao.Navegacao, os.clock()
 local filtro = self._grade:ObterRevisao()
 local anterior = self._ultimoClique
-local duplo = anterior and anterior.Id == id and agora - anterior.Tempo <= 0.35
+local duplo = anterior and anterior.Id == id and (agora - anterior.Tempo) <= 0.45
 and anterior.Revisao == nav.Revisao and anterior.Filtro == filtro
+if duplo then
+self._ultimoClique = nil
+local selecaoAtual = self._construcao:ObterSelecao(self.Aba)
+if selecaoAtual and selecaoAtual.MaquinaId == id and self._fichaValida then
+self._construcao:ColocarSelecionada(self.Aba, true)
+return
+end
+end
 if not self._construcao:SelecionarMaquina(id, self.Aba) then return end
-self._ultimoClique = not duplo and { Id = id, Tempo = agora, Revisao = nav.Revisao, Filtro = filtro } or nil
+local apos = os.clock()
+self._ultimoClique = not duplo and { Id = id, Tempo = apos, Revisao = nav.Revisao, Filtro = filtro } or nil
 if duplo and self._fichaValida then
 self._construcao:ColocarSelecionada(self.Aba, true)
 end
@@ -238,7 +247,10 @@ GerenciadorJanelas.TrazerParaFrente("Ficha_" .. self.Aba)
 end
 AnimacaoInterface.DefinirVisivel(self._painelLista, visivelLista, direcaoAnim)
 AnimacaoInterface.DefinirVisivel(self._painelFicha, visivelFicha, direcaoAnim)
-if administrativo and not visivelLista then return end
+if not visivelLista then
+self._gradeSuja = true
+return
+end
 
 local selecao = self._construcao:ObterSelecao(self.Aba)
 local mudouSelecao = (self._selecao and self._selecao.Id) ~= (selecao and selecao.Id)
@@ -270,23 +282,45 @@ end
 chaveDescricao ..= tostring(self._jogador:GetAttribute("VelocidadeMotores")) .. ":" .. tostring(self._jogador:GetAttribute("NotacaoNumerica")) .. ":" .. tostring(self._jogador.LocaleId)
 local calibracao = Efeitos.Nivel(jogadorFicha, "Calibracao")
 
+local mudouDescricao = chaveDescricao ~= self._chaveDescricao
+local mudouItem = false
 for _, id in self._ids do
 local quantidade = if administrativo then nil else self._jogador:GetAttribute("Inventario_" .. id)
 local pronto = administrativo or quantidadeValida(quantidade)
 local selecionada = visivelFicha and selecao ~= nil and selecao.MaquinaId == id
-if chaveDescricao ~= self._chaveDescricao then
+if mudouDescricao then
 local ok, descricao = pcall(FichaMaquina.Descrever, Catalogo[id], jogadorFicha)
 self._grade:AtualizarDescricao(id, ok and descricao or "Descrição indisponível", calibracao)
 end
-self._grade:AtualizarItem(
+if self._grade:AtualizarItem(
 id, quantidade, pronto, selecionada, self._negociando,
 self._contagensPlot and (self._contagensPlot[id] or 0)
-)
+) then
+mudouItem = true
+end
 end
 self._chaveDescricao = chaveDescricao
+local saldoAtual = self._jogador:GetAttribute("Dinheiro")
 local ascensoes = self._jogador:GetAttribute("Ascensoes")
-self._grade:DefinirSaldo(self._jogador:GetAttribute("Dinheiro"), ascensoes)
+local modoAtual = self._grade:ObterModo()
+local revisaoGrade = self._grade:ObterRevisao()
+local mudouSaldoNovas = (modoAtual == "Novas" and saldoAtual ~= self._ultimoSaldoGrade)
+local precisaConcluir = self._gradeSuja ~= false
+or mudouDescricao
+or mudouItem
+or mudouSaldoNovas
+or ascensoes ~= self._ultimasAscensoesGrade
+or modoAtual ~= self._ultimoModoGrade
+or revisaoGrade ~= self._ultimaRevisaoGrade
+self._grade:DefinirSaldo(saldoAtual, ascensoes)
+if precisaConcluir then
+self._gradeSuja = false
+self._ultimoSaldoGrade = saldoAtual
+self._ultimasAscensoesGrade = ascensoes
+self._ultimoModoGrade = modoAtual
+self._ultimaRevisaoGrade = revisaoGrade
 self._grade:ConcluirAtualizacao()
+end
 
 self._fichaValida = false
 local id = selecao and selecao.MaquinaId

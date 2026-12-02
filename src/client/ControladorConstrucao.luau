@@ -2603,9 +2603,11 @@ function ControladorConstrucao:ColocarSelecionada(aba, fecharAbas)
 	-- A selecao local foi capturada antes de fechar as fichas, preservando a configuracao do clique duplo.
 	local fixadas = self._abasFixadas or {}
 	if fecharAbas then
-		for _, lista in {"Inventario","Loja","CatalogoADM"} do
-			if fixadas[lista] then self.Navegacao:Fechar("Ficha" .. lista) else self.Navegacao:Fechar(lista) end
-		end
+		self.Navegacao:EmLote(function()
+			for _, lista in {"Inventario","Loja","CatalogoADM"} do
+				if fixadas[lista] then self.Navegacao:Fechar("Ficha" .. lista) else self.Navegacao:Fechar(lista) end
+			end
+		end)
 	end
 	self._abaSelecionada, self._abaColocacao = aba, aba
 	self._abaDaPeca = aba

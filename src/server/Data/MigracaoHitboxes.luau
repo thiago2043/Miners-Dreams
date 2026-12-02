@@ -4,6 +4,7 @@ local reducoes=require(Shared.ReducoesAlturaHitbox)
 local variacoes=require(Shared.AjustesAlturaV3)
 local dimensoesV5=require(Shared.DimensoesMaquinasV5)
 local dimensoesV6=require(Shared.DimensoesMineradorasV6)
+local dimensoesV7=require(Shared.DimensoesMaquinasV7)
 local catalogo=require(Shared.CatalogoMaquinas)
 local Volume=require(Shared.VolumeConstrucao)
 local bloco=require(Shared.Medidas).Bloco
@@ -29,7 +30,7 @@ local n={}; for k,x in v do n[k]=copiar(x) end; return n
 end
 local novos={}
 for id,reducao in reducoes do
-local depois=table.clone(if dimensoesV5[id] then dimensoesV5[id][1] else catalogo[id].Blocos)
+local depois=table.clone(if dimensoesV5[id] then dimensoesV5[id][1] elseif dimensoesV7[id] then dimensoesV7[id][1] else catalogo[id].Blocos)
 depois[2]-=variacoes[id] or 0
 local antes=table.clone(depois); antes[2]+=reducao
 novos[id]={antes,depois}
@@ -37,7 +38,7 @@ end
 local alteracoesV3={}
 local alteracoesV4={}
 for id,variacao in variacoes do
-local depois=if dimensoesV5[id] then dimensoesV5[id][1] else catalogo[id].Blocos
+local depois=if dimensoesV5[id] then dimensoesV5[id][1] elseif dimensoesV7[id] then dimensoesV7[id][1] else catalogo[id].Blocos
 local antes=table.clone(depois); antes[2]-=variacao
 if v3Originais[id] then
 alteracoesV3[id]={antes,depois}
@@ -59,6 +60,11 @@ for id, medidas in dimensoesV6 do
 local dimensoes, centro = table.unpack(medidas)
 alteracoesV6[id] = {dimensoesV5[id][2], dimensoes, Vector3.new(centro[1], 0, centro[2])}
 end
+local alteracoesV7={}
+for id, medidas in dimensoesV7 do
+local anterior, novo, centro = table.unpack(medidas)
+alteracoesV7[id] = {anterior, novo, Vector3.new(centro[1], centro[2], centro[3])}
+end
 local function centroLocal(a)
 return a[3] or Vector3.new(a[1][1]-a[2][1],-(a[1][2]-a[2][2]),0)*bloco/2
 end
@@ -75,7 +81,7 @@ return Vector3.new(math.round(v.X/bloco),math.round(v.Y/bloco),math.round(v.Z/bl
 end
 local function centro(tabela,id,r)
 local a=tabela[id]; if not a then return Vector3.zero end
-if tabela==alteracoesV6 then
+if tabela==alteracoesV6 or tabela==alteracoesV7 then
 local ea=Volume.CalcularVolume(r,Vector3.new(table.unpack(a[1]))*bloco)
 local en=Volume.CalcularVolume(r,Vector3.new(table.unpack(a[2]))*bloco)
 return en-ea+naGrade(deslocamento(tabela,id,r))
@@ -118,6 +124,7 @@ if atual<3 then dados=migrar(dados,alteracoesV3,3,"BackupHitboxesV3") end
 if atual<4 then dados=migrar(dados,alteracoesV4,4,"BackupHitboxesV4") end
 if atual<5 then dados=migrar(dados,alteracoesV5,5,"BackupHitboxesV5") end
 if atual<6 then dados=migrar(dados,alteracoesV6,6,"BackupHitboxesV6") end
+if atual<7 then dados=migrar(dados,alteracoesV7,7,"BackupHitboxesV7") end
 return dados
 end
 return M

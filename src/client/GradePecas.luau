@@ -1,3 +1,4 @@
+local RunService = game:GetService("RunService")
 local Traducao = require(game:GetService("ReplicatedStorage").Shared.Traducao)
 --[[
 Módulo: GradePecas (LPOO)
@@ -851,6 +852,43 @@ self._area.Position = UDim2.fromOffset(12, topoArea)
 self._area.Size = UDim2.new(1, -24, 1, -topoArea - 34)
 end
 
+function GradePecas:_ProcessarFilaMiniaturas()
+if self._destruido or not self._filaMiniaturas or #self._filaMiniaturas == 0 then
+if self._conexaoFilaMiniaturas then
+self._conexaoFilaMiniaturas:Disconnect()
+self._conexaoFilaMiniaturas = nil
+end
+return
+end
+if not self._grupo.Visible or AnimacaoInterface.EstaAnimando(self._grupo) then return end
+local criadas = 0
+local topoArea = self._area.AbsolutePosition.Y
+local baseArea = topoArea + self._area.AbsoluteSize.Y
+local naJanela = self._area.AbsoluteSize.X > 0 and self._area.AbsoluteSize.Y > 0
+while #self._filaMiniaturas > 0 and criadas < 2 do
+local item = table.remove(self._filaMiniaturas, 1)
+if self._naFilaMiniaturas then self._naFilaMiniaturas[item] = nil end
+if item and not item.Miniatura and item.Retrato.Visible then
+local botao = item.Botao:ObterInstancia()
+if botao.Visible and naJanela then
+local topoBotao = botao.AbsolutePosition.Y
+local baseBotao = topoBotao + botao.AbsoluteSize.Y
+if baseBotao >= topoArea - 48 and topoBotao <= baseArea + 48 then
+local modelo = self._modelos:FindFirstChild(item.Id)
+if modelo then
+item.Miniatura = MiniaturaPeca.new(item.Retrato, modelo)
+criadas += 1
+end
+end
+end
+end
+end
+if #self._filaMiniaturas == 0 and self._conexaoFilaMiniaturas then
+self._conexaoFilaMiniaturas:Disconnect()
+self._conexaoFilaMiniaturas = nil
+end
+end
+
 function GradePecas:_AtualizarMiniatura(item)
 if self._destruido or AnimacaoInterface.EstaAnimando(self._grupo) then return end
 local botao = item.Botao:ObterInstancia()
@@ -866,9 +904,16 @@ local dentroVertical = baseBotao >= topoArea - 48 and topoBotao <= baseArea + 48
 local naJanela = self._area.AbsoluteSize.X > 0 and self._area.AbsoluteSize.Y > 0
 item.Borda.Enabled = naJanela and dentroVertical
 if naJanela and dentroVertical and not item.Miniatura and item.Retrato.Visible then
-local modelo = self._modelos:FindFirstChild(item.Id)
-if modelo then
-item.Miniatura = MiniaturaPeca.new(item.Retrato, modelo)
+self._filaMiniaturas = self._filaMiniaturas or {}
+self._naFilaMiniaturas = self._naFilaMiniaturas or {}
+if not self._naFilaMiniaturas[item] then
+self._naFilaMiniaturas[item] = true
+table.insert(self._filaMiniaturas, item)
+if not self._conexaoFilaMiniaturas then
+self._conexaoFilaMiniaturas = RunService.Heartbeat:Connect(function()
+self:_ProcessarFilaMiniaturas()
+end)
+end
 end
 end
 end
@@ -1151,22 +1196,38 @@ end
 
 function GradePecas:AtualizarItem(id, quantidade, pronto, selecionada, negociando, colocadas)
 local item = self._itens[id]
-if not item then return end
-item.QuantidadeValor, item.Pronto, item.Selecionada, item.Colocadas = quantidade, pronto, selecionada, colocadas
-item.Botao:DefinirDisponivel(pronto and not negociando)
-item.Borda.Thickness = selecionada and 2 or 1
+if not item then return false end
+local mudouDados = item.QuantidadeValor ~= quantidade
+or item.Pronto ~= pronto
+or item.Colocadas ~= colocadas
+or item.Negociando ~= negociando
+item.QuantidadeValor, item.Pronto, item.Selecionada, item.Colocadas, item.Negociando = quantidade, pronto, selecionada, colocadas, negociando
+local disp = pronto and not negociando
+if item.Botao:EstaDisponivel() ~= disp then
+item.Botao:DefinirDisponivel(disp)
+end
+local espessura = selecionada and 2 or 1
+if item.Borda.Thickness ~= espessura then
+item.Borda.Thickness = espessura
+end
 local def = Catalogo[id]
-if self._loja then
-item.Quantidade.Text = FichaMaquina.RotuloCatalogo(def)
-else
-item.Quantidade.Text = pronto and ("×" .. AbreviarInteiro(quantidade)) or "..."
+local textoQtd = if self._loja then FichaMaquina.RotuloCatalogo(def)
+else (pronto and ("×" .. AbreviarInteiro(quantidade)) or "...")
+if item._ultimoTextoQtd ~= textoQtd then
+item._ultimoTextoQtd = textoQtd
+item.Quantidade.Text = textoQtd
 end
 if not self._loja and self._modo ~= "Estoque" then
 local cabecalho = if self._modo == "Plot"
 then string.format("%s • Na plot: %s • Estoque: %s", def.Nome, AbreviarInteiro(colocadas or 0), pronto and AbreviarInteiro(quantidade) or "...")
 else string.format("%s • Estoque: %s • %s", def.Nome, pronto and AbreviarInteiro(quantidade) or "...", def.Obtencao or ("Loja: $" .. AbreviarInteiro(def.Preco)))
-item.Detalhes.Text = cabecalho .. "\n" .. (item.Descricao or "")
+local textoDet = cabecalho .. "\n" .. (item.Descricao or "")
+if item._ultimoTextoDet ~= textoDet then
+item._ultimoTextoDet = textoDet
+item.Detalhes.Text = textoDet
 end
+end
+return mudouDados
 end
 
 function GradePecas:ConcluirAtualizacao()

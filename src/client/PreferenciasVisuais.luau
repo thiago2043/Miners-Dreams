@@ -147,7 +147,11 @@ local function mover(filho)
 if filho ~= raiz and filho:IsA("GuiObject") then filho.Parent = raiz end
 end
 for _, filho in t:GetChildren() do mover(filho) end
-table.insert(self._conexoes, t.ChildAdded:Connect(mover))
+table.insert(self._conexoes, t.ChildAdded:Connect(function(filho)
+task.defer(function()
+if filho.Parent == t then mover(filho) end
+end)
+end))
 end
 for _, t in gui:GetChildren() do tela(t) end
 table.insert(self._conexoes, gui.ChildAdded:Connect(tela))

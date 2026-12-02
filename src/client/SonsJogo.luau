@@ -4,8 +4,8 @@ local Config = require(game:GetService("ReplicatedStorage").Shared.Configuracoes
 local Sons = {}
 
 local clique  = "rbxasset://sounds/volume_slider.ogg"
-local impacto = "rbxasset://sounds/impact_generic.mp3"
-local salto   = "rbxasset://sounds/action_jump.mp3"
+local impacto = "rbxassetid://9113132124"
+local salto   = "rbxasset://sounds/volume_slider.ogg"
 local metal   = "rbxassetid://9113132124"
 local compra  = "rbxassetid://9119144736"
 local premio  = "rbxassetid://3422389728"

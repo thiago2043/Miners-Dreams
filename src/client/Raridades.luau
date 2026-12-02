@@ -24,6 +24,7 @@ Raridades.Estilos = {
 	Composta = estilo("Composta", {239, 172, 88}, {255, 224, 144}),
 	["Núcleo"] = estilo("Núcleo", {242, 137, 112}, {255, 223, 190}),
 	Convergente = estilo("Convergente", {255, 194, 135}, {255, 253, 242}),
+	["Ascensão"] = estilo("Ascensão", {190, 136, 255}, {244, 214, 255}),
 }
 function Raridades.Obter(definicao)
 	return Raridades.Estilos[definicao and definicao.Raridade] or Raridades.Estilos.Comum

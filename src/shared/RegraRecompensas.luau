@@ -4,7 +4,11 @@ local ordem = { Soltador = 1, Vendedor = 2, Modificador = 3 }
 
 function Regra.Garantidas(ciclo)
 	assert(type(ciclo) == "number" and ciclo >= 1 and ciclo % 1 == 0, "Ciclo invalido.")
-	local marco = math.min(50, math.ceil(ciclo / 5) * 5)
+	local maiorLote = 50
+for _, p in Premios do
+if type(p.Lote) == "number" and p.Lote > maiorLote then maiorLote = p.Lote end
+end
+local marco = math.min(maiorLote, math.ceil(ciclo / 5) * 5)
 	local lote = {}
 	for _, premio in Premios do
 		if premio.Lote == marco then table.insert(lote, premio) end

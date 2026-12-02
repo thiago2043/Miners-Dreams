@@ -31,8 +31,24 @@ end
 -- Incrementa Revisao e dispara Alterado com o nome do estado atual. A revisao tambem permite perceber que a
 -- navegacao mudou durante uma espera de rede.
 function NavegacaoEstados:_Notificar()
-	self.Revisao += 1
-	self._evento:Fire(self:Atual())
+self.Revisao += 1
+if (self._loteProfundidade or 0) > 0 then
+self._notificacaoPendente = true
+return
+end
+self._evento:Fire(self:Atual())
+end
+
+function NavegacaoEstados:EmLote(fn)
+self._loteProfundidade = (self._loteProfundidade or 0) + 1
+local ok, r1, r2, r3 = pcall(fn)
+self._loteProfundidade -= 1
+if self._loteProfundidade == 0 and self._notificacaoPendente then
+self._notificacaoPendente = false
+self._evento:Fire(self:Atual())
+end
+if not ok then error(r1, 0) end
+return r1, r2, r3
 end
 
 -- Recebe um nome unico e um callback de saida opcional; empilha esse estado e avisa os ouvintes. Nomes

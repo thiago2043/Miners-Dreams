@@ -228,10 +228,15 @@ for _, peca in expansao do
 	end
 	item.Nome, item.CodigoVisual = peca.Nome, peca.Codigo
 	item.AntesDaAscensao, item.AscensoesMinimas = peca.AntesDaAscensao, peca.AscensoesMinimas
-	if peca.Receita then
-		item.Receita, item.Obtencao = peca.Receita, "Craft"
-		item.Raridade = if finais[peca.Codigo] then "Convergente" else raridadesCraft[profundidade(peca.Receita)]
-	else
+	if peca.TransicaoAscensao or peca.Obtencao == "Ascensão" then
+item.Obtencao = "Ascensão"
+item.TransicaoAscensao = peca.TransicaoAscensao
+item.Raridade = peca.Raridade or "Ascensão"
+elseif peca.Receita then
+item.Receita, item.Obtencao = peca.Receita, "Craft"
+local nivelProf = math.min(#raridadesCraft, profundidade(peca.Receita))
+item.Raridade = peca.Raridade or (if finais[peca.Codigo] then "Convergente" else raridadesCraft[nivelProf])
+else
 		local digitos = #preco
 		item.Raridade = if digitos >= 111 then "Elite" elseif digitos >= 81 then "Superior"
 			elseif digitos >= 61 then "Singular" elseif digitos >= 46 then "Anômala" else "Exótica"
@@ -252,6 +257,13 @@ for id, medidas in require(script.Parent.DimensoesMaquinasV5) do
 	item.Blocos = medidas[2]
 end
 for id, medidas in require(script.Parent.DimensoesMineradorasV6) do
-	catalogo[id].Blocos = medidas[1]
+catalogo[id].Blocos = medidas[1]
+end
+for id, medidas in require(script.Parent.DimensoesMaquinasV7) do
+local item = assert(catalogo[id], id)
+for eixo, medida in medidas[1] do
+assert(item.Blocos[eixo] == medida, "Dimensão V7 anterior divergente: " .. id)
+end
+item.Blocos = medidas[2]
 end
 return catalogo

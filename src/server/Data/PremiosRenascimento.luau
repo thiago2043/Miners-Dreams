@@ -69,7 +69,11 @@ function Recompensas.Migrar(dados)
 	local ciclos = dados.Reencarnacoes or 0
 	assert(quantidade(ciclos), "Ciclos de renascimento invalidos.")
 	-- Recupera apenas tipos faltantes. As copias e personalizacoes antigas permanecem no perfil.
-	for ciclo = 1, math.min(ciclos, 50) do
+	local maiorLote = 50
+for _, p in Premios do
+if type(p.Lote) == "number" and p.Lote > maiorLote then maiorLote = p.Lote end
+end
+for ciclo = 1, math.min(ciclos, maiorLote) do
 		for _, premio in Regra.Garantidas(ciclo) do
 			local salvo = dados.RecompensasReencarnacao[premio.Id]
 			if salvo == nil then

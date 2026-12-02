@@ -84,8 +84,16 @@ function E.Aplicar(dados,p,construcao,jogador)
 	if p.Tipo=="Dinheiro" then dados:_DefinirSaldo(Inteiro.somar("0",p.Valor))
 	elseif p.Tipo=="Vidas" then d.Vidas=p.Valor
 	elseif p.Tipo=="Inventario" then
-		if p.Valor<#dados:_ObterVariantes(p.Chave) then return false,"A quantidade não pode excluir variantes personalizadas. Recolha ou remova essas unidades primeiro." end
-		dados:_DefinirQuantidade(p.Chave,p.Valor)
+if p.Valor<#dados:_ObterVariantes(p.Chave) then return false,"A quantidade não pode excluir variantes personalizadas. Recolha ou remova essas unidades primeiro." end
+dados:_DefinirQuantidade(p.Chave,p.Valor)
+if Catalogo[p.Chave] and Catalogo[p.Chave].Renascimento then
+local naPlot = 0
+for _, reg in d.MaquinasColocadas or {} do
+if reg.MaquinaId == p.Chave then naPlot += 1 end
+end
+d.RecompensasReencarnacao = d.RecompensasReencarnacao or {}
+d.RecompensasReencarnacao[p.Chave] = { Quantidade = p.Valor + naPlot }
+end
 	elseif p.Tipo=="Upgrade" then
 		if p.Chave=="Expansao" then
 			local ok,msg,devolvidas=construcao.RedimensionarAdministrativo(jogador,p.Valor)
