@@ -1,5 +1,6 @@
 local InteiroGrande = require(script.Parent.InteiroGrande)
-local maxDigitos = 10000
+local EscalaCW = require(script.Parent.EscalaConwayWechsler)
+local maxDigitos = 10005
 local erroLimite = "O valor máximo suportado tem até " .. maxDigitos .. " dígitos."
 
 local sufixos = { "", "K", "M", "B", "T", "Qd", "Qn", "Sx", "Sp", "O", "N" }
@@ -87,7 +88,7 @@ end
 
 local intSuf, fracSuf, sufixo = limpo:match("^(%d+)%.?(%d*)([a-zA-Z]+)$")
 if intSuf and sufixo then
-local exp = mapaExpoentes[string.lower(sufixo)]
+local exp = EscalaCW.ExpoenteDoSufixo(sufixo)
 if not exp then
 return nil, "Sufixo desconhecido ('" .. sufixo .. "'). Exemplos: 25K, 1,5M, 10B, 1Qd, 1e18."
 end

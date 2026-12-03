@@ -2,6 +2,7 @@ local LocalizationService = game:GetService("LocalizationService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local NomeNumeroEN = require(script.Parent.NomeNumeroEN)
+local EscalaCW = require(script.Parent.EscalaConwayWechsler)
 
 local function usarIngles(jogador)
 local locale = nil
@@ -48,7 +49,7 @@ return function(valor, jogador)
 		local n = tonumber(valor:sub(math.max(1, fim - 2), fim))
 		if n == 0 then continue end
 		local grupo = math.floor((#valor - fim) / 3)
-		local nome = classes[grupo]
+		local nome = EscalaCW.NomePT(grupo)
 		local texto = if grupo == 1 and n == 1 then "mil" else trecho(n)
 		if grupo > 1 then
 			texto ..= if nome then " " .. (if n == 1 then nome else nome:gsub("ão$", "ões")) else " × 10^" .. grupo * 3

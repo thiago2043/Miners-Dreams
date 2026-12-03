@@ -284,11 +284,37 @@ end)
 return modeloOriginal ~= nil
 end
 
+local COR_PRECO_PODE = Color3.fromRGB(92, 245, 148)
+local COR_PRECO_NAO_PODE = Color3.fromRGB(255, 102, 102)
+
+function FichaPeca:DefinirPodeComprar(podeComprar)
+if self._destruido then return end
+self._podeComprar = podeComprar
+if self._loja and self._campos.Acoes.Comprar then
+if podeComprar == true then
+self._quantidade.TextColor3 = COR_PRECO_PODE
+elseif podeComprar == false then
+self._quantidade.TextColor3 = COR_PRECO_NAO_PODE
+else
+self._quantidade.TextColor3 = Color3.fromRGB(238, 238, 245)
+end
+end
+self:AtualizarDisponibilidade()
+end
+
 function FichaPeca:AtualizarDisponibilidade()
 for acao, botao in self._campos.Acoes do
 local b = botao:ObterInstancia()
+if acao == "Comprar" and b.Active and self._podeComprar == false then
+b.BackgroundColor3 = Color3.fromRGB(78, 32, 38)
+b.TextColor3 = Color3.fromRGB(255, 132, 132)
+elseif acao == "Comprar" and b.Active and self._podeComprar == true then
+b.BackgroundColor3 = self._cor
+b.TextColor3 = Color3.fromRGB(11, 28, 30)
+else
 b.BackgroundColor3 = b.Active and (acao == "Vender" and Color3.fromRGB(57, 40, 54) or self._cor) or Color3.fromRGB(42, 43, 50)
 b.TextColor3 = b.Active and (self._loja and Color3.fromRGB(11, 28, 30) or Color3.new(1, 1, 1)) or Color3.fromRGB(140, 141, 153)
+end
 end
 end
 

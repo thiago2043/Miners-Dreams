@@ -24,7 +24,7 @@ function E.Validar(p)
 		if p[k]~=nil and (type(p[k])~="string" or #p[k]>64) then return false,"Identificador inválido." end
 	end
 	for _,k in {"Valor","Esperado"} do
-		if p[k]~=nil and not ((type(p[k])=="string" and #p[k]<=10000) or (type(p[k])=="number" and p[k]==p[k] and math.abs(p[k])<math.huge)) then return false,"Valor inválido." end
+		if p[k]~=nil and not ((type(p[k])=="string" and #p[k]<=10005) or (type(p[k])=="number" and p[k]==p[k] and math.abs(p[k])<math.huge)) then return false,"Valor inválido." end
 	end
 	for _,k in {"Posicao","PosicaoAnterior","Giro"} do
 		if p[k]~=nil and not tripla(p[k],-10000,10000,1) then return false,"Coordenadas inválidas." end
@@ -46,7 +46,7 @@ function E.Validar(p)
 	if p.Tipo=="Zerar" then
 		if not p.Confirmacao or not p.Confirmacao:match("^[1-9]%d*$") then return false,"Digite o UserId do jogador para confirmar a limpeza." end
 	elseif p.Tipo=="Dinheiro" then
-		if not Inteiro.eValido(p.Valor) or #p.Valor>10000 or not Inteiro.eValido(p.Esperado) or #p.Esperado>10000 then return false,"Use o dinheiro inteiro em dígitos, até 10000 caracteres." end
+		if not Inteiro.eValido(p.Valor) or #p.Valor>10005 or not Inteiro.eValido(p.Esperado) or #p.Esperado>10005 then return false,"Use o dinheiro inteiro em dígitos, até 10005 caracteres." end
 	elseif p.Tipo=="Vidas" then
 		if not inteiro(p.Valor,1,2^53-1) or not inteiro(p.Esperado,1,2^53-1) then return false,"Quantidade de vidas inválida." end
 	elseif p.Tipo=="Upgrade" then

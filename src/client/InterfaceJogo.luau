@@ -104,6 +104,7 @@ for _,painel in self._paineis do painel:Atualizar() end
 self:_AtualizarBotaoLimparPlot()
 end
 if self._saldoInventarioAlterado then self._saldoInventarioAlterado=false; self._paineis.Inventario:Atualizar() end
+if self._saldoLojaAlterado then self._saldoLojaAlterado=false; self._paineis.Loja:AtualizarSaldo() end
 if self._limparStatus.Visible and os.clock()>=self._limparStatusAte then self._limparStatus.Visible=false end
 MonitorRecursos.Finalizar("Interface e HUD (InterfaceJogo)", tHud, "Atualização de quadros da UI")
 end))
@@ -542,6 +543,8 @@ function InterfaceJogo:AtualizarDinheiro()
 	self._paineisProgressao.Prestigio:Atualizar()
 	local inventario=self._paineis.Inventario
 	if inventario._grade and inventario._grade._modo=="Novas" and inventario._painelLista.Visible then self._saldoInventarioAlterado=true end
+	local loja=self._paineis.Loja
+	if loja and (loja._painelLista.Visible or loja._painelFicha.Visible) then self._saldoLojaAlterado=true end
 end
 
 -- Solicita a cada painel que releia estoque e selecao, e atualiza os botoes das abas. E chamada pelos

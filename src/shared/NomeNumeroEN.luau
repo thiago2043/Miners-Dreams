@@ -1,3 +1,4 @@
+local EscalaCW = require(script.Parent.EscalaConwayWechsler)
 local unidades = { "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" }
 local especiais = { "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen" }
 local dezenas = { "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety" }
@@ -66,7 +67,7 @@ local numero = tonumber(limpo:sub(inicio, fim)) or 0
 if numero > 0 then
 local texto = converterGrupo(numero)
 if blocoIdx >= 1 then
-local sufixo = escalas[blocoIdx]
+local sufixo = EscalaCW.NomeEN(blocoIdx)
 if sufixo then
 texto ..= " " .. sufixo
 else

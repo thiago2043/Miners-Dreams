@@ -14,6 +14,7 @@ Princípios LPOO Aplicados:
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local HttpService = game:GetService("HttpService")
 local Catalogo = require(ReplicatedStorage.Shared.CatalogoMaquinas)
+local InteiroGrande = require(ReplicatedStorage.Shared.InteiroGrande)
 local DisponibilidadeLoja = require(ReplicatedStorage.Shared.DisponibilidadeLoja)
 local AbreviarInteiro = require(script.Parent.FormatarNumero).Inteiro
 local FichaMaquina = require(script.Parent.FichaMaquina)
@@ -369,7 +370,15 @@ botao:ObterInstancia().Text = self._negociando == acao and (acao == "Comprar" an
 or (item and acao ~= "Colocar" and item.Obtencao)
 or (acao == "Colocar" and "Colocar" or (acao .. ": " .. (item and ("$" .. AbreviarInteiro(item.Preco)) or "—") .. (acao == "Vender" and " (100%)" or "")))
 end
+if self.Aba == "Loja" then
+local saldoLoja = self._jogador:GetAttribute("Dinheiro")
+local podePagar = if item and not item.Obtencao and InteiroGrande.eValido(saldoLoja) and InteiroGrande.eValido(item.Preco)
+then not InteiroGrande.menor(saldoLoja, item.Preco)
+else nil
+self._ficha:DefinirPodeComprar(podePagar)
+else
 self._ficha:AtualizarDisponibilidade()
+end
 self._textoResposta.Visible = self._textoResposta.Text ~= ""
 end
 
@@ -406,6 +415,19 @@ self:Atualizar()
 end
 
 --- Libera conexões e destrói as instâncias de GradePecas e FichaPeca.
+function PainelPecas:AtualizarSaldo()
+if self._destruido or self.Aba ~= "Loja" then return end
+local saldo = self._jogador:GetAttribute("Dinheiro")
+local ascensoes = self._jogador:GetAttribute("Ascensoes")
+self._grade:DefinirSaldo(saldo, ascensoes)
+local id = self._selecao and self._selecao.MaquinaId
+local item = id and Catalogo[id]
+local podePagar = if item and not item.Obtencao and InteiroGrande.eValido(saldo) and InteiroGrande.eValido(item.Preco)
+then not InteiroGrande.menor(saldo, item.Preco)
+else nil
+self._ficha:DefinirPodeComprar(podePagar)
+end
+
 function PainelPecas:Destruir()
 if self._destruido then return end
 self._destruido = true

@@ -1413,8 +1413,39 @@ function GradePecas:ObterRevisao() return self.Revisao end
 
 --- Define o saldo atual do jogador para cálculo de peças disponíveis.
 --- @param saldo string?
+local COR_PRECO_PODE = Color3.fromRGB(92, 245, 148)
+local COR_PRECO_NAO_PODE = Color3.fromRGB(255, 102, 102)
+local COR_PRECO_PADRAO = Color3.new(1, 1, 1)
+
+function GradePecas:AtualizarCoresPrecos()
+if not self._loja or self._administrativo then return end
+local saldoValido = inteiroValido(self.Saldo)
+for _, id in self._ids do
+local item = self._itens[id]
+local def = Catalogo[id]
+if item and def then
+local cor
+if not saldoValido or not inteiroValido(def.Preco) or def.Obtencao then
+cor = COR_PRECO_PADRAO
+elseif compararInteiros(self.Saldo, def.Preco) >= 0 then
+cor = COR_PRECO_PODE
+else
+cor = COR_PRECO_NAO_PODE
+end
+if item._ultimaCorPreco ~= cor then
+item._ultimaCorPreco = cor
+item.Quantidade.TextColor3 = cor
+end
+end
+end
+end
+
 function GradePecas:DefinirSaldo(saldo, ascensoes)
+local mudou = self.Saldo ~= saldo or self.Ascensoes ~= ascensoes
 self.Saldo, self.Ascensoes = saldo, ascensoes
+if mudou and self._loja and not self._administrativo then
+self:AtualizarCoresPrecos()
+end
 end
 
 --- Registra o callback acionado ao alternar entre "Inventário", "Na plot" e "Não usadas".
