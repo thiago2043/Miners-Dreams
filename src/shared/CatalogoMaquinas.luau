@@ -266,4 +266,12 @@ assert(item.Blocos[eixo] == medida, "Dimensão V7 anterior divergente: " .. id)
 end
 item.Blocos = medidas[2]
 end
+require(script.Parent.BalanceamentoPreAscensao)(catalogo)
+for _, item in catalogo do
+  for _, comp in item.Componentes or {} do
+    if comp.Tipo == "Soltador" and type(comp.Intervalo) == "number" then
+      comp.Intervalo = math.max(0.01, math.floor(comp.Intervalo * 100 + 0.5) / 100)
+    end
+  end
+end
 return catalogo

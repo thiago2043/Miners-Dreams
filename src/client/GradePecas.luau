@@ -1440,9 +1440,9 @@ end
 end
 end
 
-function GradePecas:DefinirSaldo(saldo, ascensoes)
+function GradePecas:DefinirSaldo(saldo, ascensoes, reencarnacoes)
 local mudou = self.Saldo ~= saldo or self.Ascensoes ~= ascensoes
-self.Saldo, self.Ascensoes = saldo, ascensoes
+self.Saldo, self.Ascensoes, self.Reencarnacoes = saldo, ascensoes, reencarnacoes
 if mudou and self._loja and not self._administrativo then
 self:AtualizarCoresPrecos()
 end

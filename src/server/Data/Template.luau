@@ -20,7 +20,7 @@ return {
 	-- Operacoes e vidas sao contadores diferentes: saltar vidas nao multiplica o custo dos proximos ciclos.
 	Reencarnacoes = 0, Vidas = 1,
 	Ascensoes = 0, Transicoes = 0, RecompensasAscensao = {},
-	Upgrades = {Extracao=0,Fundicao=0,Motores=0,Calibracao=0}, VelocidadeMotores=0, ExpansaoPlot=0, VersaoExpansaoPlot=2,
+	Upgrades = {Extracao=0,Fundicao=0,Motores=0,Cadencia=0,Sinergia=0,Calibracao=0,CapitalInicial=0,Ressonancia=0,MaestriaCraft=0}, VelocidadeMotores=0, ExpansaoPlot=0, VersaoExpansaoPlot=2,
 	-- Quantidades de recompensas permanentes, devolvidas ao inventario a cada renascimento.
 	RecompensasReencarnacao = {},
 	VersaoRecompensasRenascimento = 1,

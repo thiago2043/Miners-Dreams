@@ -247,6 +247,15 @@ a = texto:match("^Requer (%d+) renascimento%(s%)$"); if a then return "Requires 
 a, b, c, d = texto:match("^Expandir: (%d+) × (%d+) × (%d+) • (.+)$")
 if a then return string.format("Expand: %s × %s × %s • %s", a, b, c, d) end
 a = texto:match("^Comprar • (.+)$"); if a then return "Buy • " .. a end
+a, b, c = texto:match("^Nível (%d+)/(%d+) • (.+)$")
+if a then
+local r = c:gsub("• Perm%.", "• Perm."):gsub("até (%d+)%%", "up to %1%%"):gsub("tempo", "time"):gsub("/novo mod", "/new mod"):gsub("usos", "uses"):gsub("/cópia", "/copy")
+return string.format("Level %s/%s • %s", a, b, r)
+end
+a, b = texto:match("^Expandir: (%d+)³ • (.+)$")
+if a then return string.format("Expand: %s³ • %s", a, b) end
+a = texto:match("^Ressonância: %+(%d+)%% composto por cópia extra$")
+if a then return "Resonance: +" .. a .. "% compounded per extra copy" end
 a = texto:match("^Velocidade das esteiras: (%d+)%% • alternar$")
 if a then return "Conveyor speed: " .. a .. "% • toggle" end
 

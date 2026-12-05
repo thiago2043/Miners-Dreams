@@ -135,10 +135,11 @@ end
 		table.insert(self._conexoes, jogador:GetAttributeChangedSignal(atributo):Connect(function() self._paineisProgressao.Prestigio:Atualizar() end))
 	end
 	table.insert(self._conexoes, jogador:GetAttributeChangedSignal("Ascensoes"):Connect(function() self._inventarioAlterado = true end))
+	table.insert(self._conexoes, jogador:GetAttributeChangedSignal("Reencarnacoes"):Connect(function() self._inventarioAlterado = true end))
 	for _, atributo in { "TutorialModo", "TutorialEtapa" } do
 		table.insert(self._conexoes, jogador:GetAttributeChangedSignal(atributo):Connect(function() self._paineisProgressao.Tutorial:Atualizar() end))
 	end
-	for _,atributo in {"Upgrade_Extracao","Upgrade_Fundicao","Upgrade_Motores","Upgrade_Calibracao","VelocidadeMotores"} do
+	for _,atributo in {"Upgrade_Extracao","Upgrade_Fundicao","Upgrade_Motores","Upgrade_Cadencia","Upgrade_Sinergia","Upgrade_Calibracao","Upgrade_CapitalInicial","Upgrade_Ressonancia","Upgrade_MaestriaCraft","VelocidadeMotores"} do
 		table.insert(self._conexoes,jogador:GetAttributeChangedSignal(atributo):Connect(function()
 			self:AtualizarInventario(); self:_AtualizarDescricaoPeca()
 		end))

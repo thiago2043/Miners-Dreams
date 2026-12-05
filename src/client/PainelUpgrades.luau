@@ -1,24 +1,46 @@
---[[
-Módulo: PainelUpgrades (LPOO)
-Responsabilidade:
-Gerencia a janela de Upgrades permanentes e de ciclo de vida da fábrica,
-organizando os itens em múltiplas colunas responsivas conforme o tamanho
-da janela e a EscalaInterface.
-]]
-
 local R = game:GetService("ReplicatedStorage")
 local U = require(R.Shared.Upgrades)
+local InteiroGrande = require(R.Shared.InteiroGrande)
 local Config = require(R.Shared.Configuracoes)
 local Abreviar = require(script.Parent.FormatarNumero).Inteiro
 local Janela = require(script.Parent.PainelProgressao)
 local Sons = require(script.Parent.SonsJogo)
 
+local COR_PODE = Color3.fromRGB(92, 245, 148)
+local COR_NAO_PODE = Color3.fromRGB(255, 118, 118)
+local COR_NEUTRA = Color3.fromRGB(235, 238, 245)
+
 local Painel = {}
 Painel.__index = Painel
 
---- Construtor da classe PainelUpgrades.
+local function resumoEstado(item, nivel: number): string
+local perm = if item.Permanente then " • Perm." else ""
+if item.Id == "Expansao" then
+local lado = U.TamanhosPlot[nivel + 1]
+return string.format("%d × %d × %d blocos • Permanente", lado, lado, lado)
+elseif item.Id == "Extracao" or item.Id == "Fundicao" then
+return string.format("Nível %d/%d • ×%s%s", nivel, #item.Precos, U.Fator(nivel), perm)
+elseif item.Id == "Motores" then
+return string.format("Nível %d/%d • até %d%%", nivel, #item.Precos, 100 + nivel * U.PercentualVelocidadePorNivel)
+elseif item.Id == "Cadencia" then
+return string.format("Nível %d/%d • -%d%% tempo", nivel, #item.Precos, nivel * U.PercentualCadenciaPorNivel)
+elseif item.Id == "Sinergia" then
+return string.format("Nível %d/%d • +%d%%/novo mod", nivel, #item.Precos, nivel * U.PercentualSinergiaPorNivel)
+elseif item.Id == "Calibracao" then
+return string.format("Nível %d/%d • +%d%% usos / +%d%% mult", nivel, #item.Precos, nivel * U.PercentualCalibracaoUsosPorNivel, nivel * U.PercentualCalibracaoMultPorNivel)
+elseif item.Id == "CapitalInicial" then
+local cap = U.CapitalInicial(nivel)
+return string.format("Nível %d/%d • %s%s", nivel, #item.Precos, if cap == "0" then "$0" else ("$" .. Abreviar(cap)), perm)
+elseif item.Id == "Ressonancia" then
+return string.format("Nível %d/%d • +%d%%/cópia%s", nivel, #item.Precos, nivel * U.PercentualRessonanciaPorNivel, perm)
+elseif item.Id == "MaestriaCraft" then
+return string.format("Nível %d/%d • ×%s / +%d%%%s", nivel, #item.Precos, U.Fator(nivel), nivel * U.PercentualCraftModPorNivel, perm)
+end
+return string.format("Nível %d/%d • +%d%%%s", nivel, #item.Precos, nivel * U.PercentualPorNivel, perm)
+end
+
 function Painel.new(pai, jogador, nav, rede)
-local janela = Janela.new(pai, nav, "Upgrades", "Upgrades", "U", nil, 460, jogador)
+local janela = Janela.new(pai, nav, "Upgrades", "Upgrades", "U", nil, 500, jogador)
 local conteudo = janela:ObterConteudo()
 
 local self = setmetatable({
@@ -31,13 +53,13 @@ _conexoes = {},
 }, Painel)
 
 for _, item in U.Itens do
-local titulo = janela:Texto(conteudo, item.Id, item.Nome, UDim2.new(), UDim2.new(1, -8, 0, 22), 17, true)
-local desc = janela:Texto(conteudo, "Descricao_" .. item.Id, item.Descricao, UDim2.new(), UDim2.new(1, -8, 0, 26), 14)
-local estado = janela:Texto(conteudo, "Estado_" .. item.Id, "", UDim2.new(), UDim2.new(0.48, -4, 0, 32), 14)
+local titulo = janela:Texto(conteudo, item.Id, item.Nome, UDim2.new(), UDim2.new(1, -8, 0, 22), 16, true)
+local desc = janela:Texto(conteudo, "Descricao_" .. item.Id, item.Descricao, UDim2.new(), UDim2.new(1, -8, 0, 32), 13)
+local estado = janela:Texto(conteudo, "Estado_" .. item.Id, "", UDim2.new(), UDim2.new(0.48, -4, 0, 32), 13)
 local botao = janela:Botao(conteudo, "Comprar_" .. item.Id, UDim2.new(), UDim2.new(0.52, -8, 0, 32), function()
 self:Comprar(item.Id)
 end)
-botao:ObterInstancia().TextSize = 14
+botao:ObterInstancia().TextSize = 13
 self._linhas[item.Id] = { Titulo = titulo, Descricao = desc, Estado = estado, Botao = botao }
 end
 
@@ -47,7 +69,9 @@ self:_Enviar("Velocidade", ((jogador:GetAttribute("VelocidadeMotores") or 0) + 1
 end)
 self._resposta = janela:Texto(conteudo, "Resposta", "", UDim2.new(), UDim2.new(1, -8, 0, 36), 14)
 
-for _, id in { "Dinheiro", "Vidas", "Reencarnacoes", "Upgrade_Extracao", "Upgrade_Fundicao", "Upgrade_Motores", "Upgrade_Calibracao", "Upgrade_Expansao", "VelocidadeMotores" } do
+local atributos = { "Dinheiro", "Vidas", "Reencarnacoes", "VelocidadeMotores", "NotacaoNumerica" }
+for _, item in U.Itens do table.insert(atributos, "Upgrade_" .. item.Id) end
+for _, id in atributos do
 table.insert(self._conexoes, jogador:GetAttributeChangedSignal(id):Connect(function()
 self:Atualizar()
 end))
@@ -64,15 +88,14 @@ self:Atualizar()
 return self
 end
 
---- Organiza os cartões de upgrade em 1 a 3 colunas compensando a EscalaInterface.
 function Painel:_Layout()
 if self._grupo:GetAttribute("AnimandoUI") then return end
 local conteudo = self._janela:ObterConteudo()
 local escala = Config.Obter(self._jogador, "EscalaInterface") or 1
 local larguraUtil = math.max(200, math.floor(conteudo.AbsoluteSize.X / escala) - 10)
-local colunas = math.clamp(math.floor((larguraUtil + 12) / 280), 1, 3)
+local colunas = math.clamp(math.floor((larguraUtil + 12) / 290), 1, 3)
 local largCol = math.floor((larguraUtil - (colunas - 1) * 12) / colunas)
-local altItem = 92
+local altItem = 98
 
 for i, item in U.Itens do
 local col = (i - 1) % colunas
@@ -81,11 +104,11 @@ local x = col * (largCol + 12)
 local y = lin * altItem
 local l = self._linhas[item.Id]
 l.Titulo.Position, l.Titulo.Size = UDim2.fromOffset(x, y), UDim2.fromOffset(largCol, 22)
-l.Descricao.Position, l.Descricao.Size = UDim2.fromOffset(x, y + 22), UDim2.fromOffset(largCol, 26)
-local largEstado = math.floor(largCol * 0.46)
-l.Estado.Position, l.Estado.Size = UDim2.fromOffset(x, y + 50), UDim2.fromOffset(largEstado - 4, 32)
+l.Descricao.Position, l.Descricao.Size = UDim2.fromOffset(x, y + 22), UDim2.fromOffset(largCol, 32)
+local largEstado = math.floor(largCol * 0.48)
+l.Estado.Position, l.Estado.Size = UDim2.fromOffset(x, y + 56), UDim2.fromOffset(largEstado - 4, 32)
 local b = l.Botao:ObterInstancia()
-b.Position, b.Size = UDim2.fromOffset(x + largEstado, y + 50), UDim2.fromOffset(largCol - largEstado, 32)
+b.Position, b.Size = UDim2.fromOffset(x + largEstado, y + 56), UDim2.fromOffset(largCol - largEstado, 32)
 end
 
 local linhas = math.ceil(#U.Itens / colunas)
@@ -96,13 +119,10 @@ self._resposta.Position, self._resposta.Size = UDim2.fromOffset(0, yFim + 38), U
 conteudo.CanvasSize = UDim2.fromOffset(0, yFim + 78)
 end
 
---- Solicita ao servidor a compra do próximo nível de um upgrade.
---- @param id string
 function Painel:Comprar(id)
 return self:_Enviar("Comprar", id, self._jogador:GetAttribute("Upgrade_" .. id), self._jogador:GetAttribute("Reencarnacoes"))
 end
 
---- Envia uma requisição remota de upgrade tratando concorrência e resposta visual.
 function Painel:_Enviar(metodo, ...)
 if self._enviando or self._destruido then return end
 self._enviando = true
@@ -110,62 +130,64 @@ self:Atualizar()
 local ok, sucesso, msg = pcall(self._rede.fetch, self._rede, metodo, ...)
 if self._destruido then return end
 self._enviando = false
-local primeiroArg = ...
 if metodo == "Comprar" then
-if ok and sucesso == true and type(msg) == "string" then
-Sons.Tocar(if primeiroArg == "Expansao" then "Expansao" else "Compra")
-else
-Sons.Tocar("Recusa")
-end
-elseif metodo == "Velocidade" then
-if ok and sucesso == true then
-Sons.TocarVelocidade(primeiroArg, self._jogador:GetAttribute("Upgrade_Motores") or 1)
-else
-Sons.Tocar("Recusa")
-end
+Sons.Tocar(if ok and sucesso == true and type(msg) == "string" then "Compra" else "Recusa")
 end
 self._resposta.Text = ok and type(msg) == "string" and msg or "Falha de comunicação. Tente novamente."
 self:Atualizar()
 return ok and sucesso
 end
 
---- Atualiza textos de nível, preços e disponibilidade dos botões de upgrade.
 function Painel:Atualizar()
 if self._destruido then return end
 self._janela:Atualizar()
+local saldo = self._jogador:GetAttribute("Dinheiro")
+local saldoValido = InteiroGrande.eValido(saldo)
+local reenc = self._jogador:GetAttribute("Reencarnacoes") or 0
+
 for id, linha in self._linhas do
-local nivel = self._jogador:GetAttribute("Upgrade_" .. id)
+local nivelAttr = self._jogador:GetAttribute("Upgrade_" .. id)
 local item = U.Item(id)
-local pronto = U.Valido(nivel, id)
-nivel = pronto and nivel or 0
-local liberado = (self._jogador:GetAttribute("Reencarnacoes") or 0) >= item.Renascimentos
-local lado = U.TamanhosPlot[nivel + 1]
-linha.Estado.Text = if id == "Expansao"
-then lado .. " × " .. lado .. " × " .. lado .. " blocos • Permanente"
-else "Nível " .. nivel .. "/" .. #item.Precos .. " • +" .. (nivel * U.PercentualPorNivel) .. "%"
-linha.Botao:DefinirDisponivel(pronto and liberado and nivel < #item.Precos and not self._enviando)
+local pronto = U.Valido(nivelAttr, id)
+local nivel = if pronto then nivelAttr else 0
+local noMaximo = nivel >= #item.Precos
+local reqRen = if noMaximo then 0 else U.RenascimentosNecessarios(item, nivel + 1)
+local liberado = noMaximo or reenc >= reqRen
+
+linha.Estado.Text = resumoEstado(item, nivel)
+linha.Botao:DefinirDisponivel(pronto and liberado and not noMaximo and not self._enviando)
+
 local texto
+local corTexto = COR_NEUTRA
 if self._enviando then
 texto = "Aguarde..."
 elseif not pronto then
 texto = "Carregando..."
-elseif not liberado then
-texto = "Requer " .. item.Renascimentos .. " renascimento(s)"
-elseif nivel == #item.Precos then
+elseif noMaximo then
 texto = "Nível máximo"
-elseif id == "Expansao" then
-local proximo = U.TamanhosPlot[nivel + 2]
-texto = "Expandir: " .. proximo .. " × " .. proximo .. " × " .. proximo .. " • $" .. Abreviar(item.Precos[nivel + 1])
+elseif not liberado then
+texto = "Requer " .. reqRen .. " renascimento(s)"
 else
-texto = "Comprar • $" .. Abreviar(item.Precos[nivel + 1])
+local preco = item.Precos[nivel + 1]
+if saldoValido then
+corTexto = if not InteiroGrande.menor(saldo, preco) then COR_PODE else COR_NAO_PODE
 end
-linha.Botao:ObterInstancia().Text = texto
+if id == "Expansao" then
+local proximo = U.TamanhosPlot[nivel + 2]
+texto = "Expandir: " .. proximo .. "³ • $" .. Abreviar(preco)
+else
+texto = "Comprar • $" .. Abreviar(preco)
 end
-self._velocidade:DefinirDisponivel(not self._enviando and (self._jogador:GetAttribute("Upgrade_Motores") or 0) > 0)
-self._velocidade:ObterInstancia().Text = "Velocidade das esteiras: " .. (100 + (self._jogador:GetAttribute("VelocidadeMotores") or 0) * U.PercentualPorNivel) .. "% • alternar"
+end
+local instB = linha.Botao:ObterInstancia()
+instB.Text = texto
+instB.TextColor3 = corTexto
 end
 
---- Destrói a janela e limpa os observadores de atributos.
+self._velocidade:DefinirDisponivel(not self._enviando and (self._jogador:GetAttribute("Upgrade_Motores") or 0) > 0)
+self._velocidade:ObterInstancia().Text = "Velocidade das esteiras: " .. (100 + (self._jogador:GetAttribute("VelocidadeMotores") or 0) * U.PercentualVelocidadePorNivel) .. "% • alternar"
+end
+
 function Painel:Destruir()
 self._destruido = true
 for _, c in self._conexoes do c:Disconnect() end

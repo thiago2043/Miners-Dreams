@@ -95,11 +95,13 @@ end
 for _, componente in definicao.Componentes or {} do
 if componente.Tipo == "Soltador" then
 local minerio = componente.Minerio
+local vMin = Efeitos.Extracao(minerio.Valor, Efeitos.Nivel(jogador, "Extracao"))
+if componente.Craft then vMin = Efeitos.MaestriaCraftBase(vMin, Efeitos.Nivel(jogador, "MaestriaCraft")) end
 table.insert(linhas, Traducao.T("stats.minerio", "Minério: ${valor}", {
-valor = AbreviarInteiro(Efeitos.Extracao(minerio.Valor, Efeitos.Nivel(jogador, "Extracao"))),
+valor = AbreviarInteiro(vMin),
 }, jogador))
 table.insert(linhas, Traducao.T("stats.intervalo", "Intervalo de geração: {tempo} s", {
-tempo = numero(componente.Intervalo),
+tempo = ((string.format("%.2f", Efeitos.IntervaloCadencia(componente.Intervalo, Efeitos.Nivel(jogador, "Cadencia"))):gsub("0+$", ""):gsub("%.$", "")):gsub("%.", separadorDecimal())),
 }, jogador))
 table.insert(linhas, Traducao.T("stats.tamanho_minerio", "Tamanho do minério: {tam} studs", {
 tam = table.concat({ numero(minerio.Tamanho[1]), numero(minerio.Tamanho[2]), numero(minerio.Tamanho[3]) }, " × "),
@@ -117,11 +119,23 @@ end
 elseif componente.Tipo == "Elevador" then
 table.insert(linhas, Traducao.T("stats.elevador", "Altura ajustável · entrada e saída nas quatro faces", nil, jogador))
 elseif componente.Tipo == "Modificador" then
+local multTotal = Efeitos.MultiplicadorTotalModificador(componente)
+local calLv = Efeitos.Nivel(jogador, "Calibracao")
+if calLv > 0 then multTotal = Inteiro.multiplicarDecimal(multTotal, Efeitos.FatorCalibracaoMult(calLv)) end
+if componente.Craft then
+local mstLv = Efeitos.Nivel(jogador, "MaestriaCraft")
+if mstLv > 0 then multTotal = Inteiro.multiplicarDecimal(multTotal, Efeitos.FatorCraftModificador(mstLv)) end
+end
 table.insert(linhas, Traducao.T("stats.modificacao", "Modificação: ×{mult}", {
-mult = FichaMaquina.FormatarMultiplicador(Efeitos.MultiplicadorTotalModificador(componente)),
+mult = FichaMaquina.FormatarMultiplicador(multTotal),
 }, jogador))
 if componente.Renascimento then
+local resLv = Efeitos.Nivel(jogador, "Ressonancia")
+if resLv > 0 then
+table.insert(linhas, "Ressonância: +" .. (resLv * Upgrades.PercentualRessonanciaPorNivel) .. "% composto por cópia extra")
+else
 table.insert(linhas, Traducao.T("stats.copias", "Cópias: +50% por unidade adicional", nil, jogador))
+end
 end
 local limite = Efeitos.UsosModificador(componente.LimiteUsos, Efeitos.Nivel(jogador, "Calibracao"))
 table.insert(linhas, Traducao.T("stats.limite", "Limite: {limite}", {
@@ -129,9 +143,10 @@ limite = limite and numero(limite) or "inf",
 }, jogador))
 elseif componente.Tipo == "Vendedor" then
 local nivel = Efeitos.Nivel(jogador, "Fundicao")
+local nivelCraft = if componente.Craft then Efeitos.Nivel(jogador, "MaestriaCraft") else 0
 local venda = efeito(componente)
-if nivel > 0 then
-local fator = Upgrades.Fator(nivel)
+if nivel > 0 or nivelCraft > 0 then
+local fator = Inteiro.multiplicarDecimal(Upgrades.Fator(nivel), Upgrades.Fator(nivelCraft))
 local base = venda
 venda = efeito({
 Multiplicador = Inteiro.multiplicarDecimal(componente.Multiplicador or "1", fator),

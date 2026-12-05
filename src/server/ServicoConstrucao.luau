@@ -39,14 +39,39 @@ local self = setmetatable({
 	-- Carrega recursos de ReplicatedStorage; nao depende de maquinas iniciais no Workspace. Mede uma vez os
 	-- originais e conserva o deslocamento entre centro da caixa e pivo.
 	local modelos = ReplicatedStorage:WaitForChild("ModelosMaquinas")
-	for maquinaId in CatalogoMaquinas do
-		local modelo = modelos:WaitForChild(maquinaId)
-		local caixaOriginal, tamanho = Geometria.CaixaDeConstrucao(modelo)
-		self._modelos[maquinaId] = {
-			Modelo = modelo, Volume = VolumeConstrucao.new(tamanho, CatalogoMaquinas[maquinaId].Blocos, CatalogoMaquinas[maquinaId]),
-			CaixaParaPivo = caixaOriginal:ToObjectSpace(modelo:GetPivot()),
-		}
-	end
+  local Shared = ReplicatedStorage:WaitForChild("Shared")
+  local bloco = require(Shared.Medidas).Bloco
+  local modV7 = Shared:FindFirstChild("DimensoesMaquinasV7")
+  local V7 = if modV7 then require(modV7) else {}
+  for maquinaId, def in CatalogoMaquinas do
+    local modelo = modelos:WaitForChild(maquinaId)
+    local hb = modelo:FindFirstChild("HitboxConstrucao")
+    if hb and hb:IsA("BasePart") and not def.Vertical and type(def.Blocos) == "table" then
+      local tamCat = Vector3.new(def.Blocos[1] * bloco, def.Blocos[2] * bloco, def.Blocos[3] * bloco)
+      local mV7 = V7[maquinaId]
+      if mV7 then
+        local anterior, novo, centro = mV7[1], mV7[2], mV7[3]
+        local mudouXZ = (novo[1] ~= anterior[1]) or (novo[3] ~= anterior[3])
+        local estavaNoAnteriorXZ = math.abs(hb.Size.X - anterior[1] * bloco) < 0.05 and math.abs(hb.Size.Z - anterior[3] * bloco) < 0.05
+        if (hb.Size - tamCat).Magnitude >= 0.05 or math.abs(hb.CFrame.Position.Y - tamCat.Y * 0.5) >= 0.05 then
+          local pos = hb.CFrame.Position
+          local dx = if mudouXZ and estavaNoAnteriorXZ then centro[1] else 0
+          local dz = if mudouXZ and estavaNoAnteriorXZ then centro[3] else 0
+          hb.Size = tamCat
+          hb.CFrame = CFrame.new(pos.X + dx, tamCat.Y * 0.5, pos.Z + dz) * hb.CFrame.Rotation
+        end
+      elseif hb.Size.X > tamCat.X + 0.01 or hb.Size.Y > tamCat.Y + 0.01 or hb.Size.Z > tamCat.Z + 0.01 then
+        local pos = hb.CFrame.Position
+        hb.Size = tamCat
+        hb.CFrame = CFrame.new(pos.X, tamCat.Y * 0.5, pos.Z) * hb.CFrame.Rotation
+      end
+    end
+    local caixaOriginal, tamanho = Geometria.CaixaDeConstrucao(modelo)
+    self._modelos[maquinaId] = {
+      Modelo = modelo, Volume = VolumeConstrucao.new(tamanho, def.Blocos, def),
+      CaixaParaPivo = caixaOriginal:ToObjectSpace(modelo:GetPivot()),
+    }
+  end
 	return self
 end
 

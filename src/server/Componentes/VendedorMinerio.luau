@@ -32,7 +32,7 @@ function VendedorMinerio:AoTocar(minerio)
 		return
 	end
 	local dados = self._maquina:ObterDadosDono()
-	if valor then valor=Efeitos.Fundicao(valor,self._maquina:ObterNivelUpgrade("Fundicao")) end
+	if valor then valor=Efeitos.Fundicao(valor,self._maquina:ObterNivelUpgrade("Fundicao")); if self._configuracao.Craft then valor=Efeitos.MaestriaCraftBase(valor,self._maquina:ObterNivelUpgrade("MaestriaCraft")) end end
 	if not dados or not dados:AdicionarDinheiro(valor) then return end
 	if dados.RegistrarVendaTutorial then dados:RegistrarVendaTutorial(valor, minerio.ModificadoNaLinha) end
 	-- O credito ja foi aceito pelos dados do dono. Agora calcula o total da fornalha e consome a unidade; a

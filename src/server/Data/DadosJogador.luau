@@ -449,6 +449,12 @@ end
 
 --- Método público LPOO (DadosJogador:ObterUpgrade).
 function DadosJogador:ObterUpgrade(id) return Upgrades.Nivel(self._perfil.Data,id) end
+function DadosJogador:ObterCopiasRenascimento(maquinaId)
+local recs = self._perfil.Data.RecompensasReencarnacao
+local reg = type(recs) == "table" and recs[maquinaId]
+if type(reg) == "table" and type(reg.Quantidade) == "number" then return reg.Quantidade end
+return self:ObterQuantidade(maquinaId) or 0
+end
 --- Método público LPOO (DadosJogador:ObterVelocidadeMotores).
 function DadosJogador:ObterVelocidadeMotores()
 	local n=self._perfil.Data.VelocidadeMotores or 0
@@ -462,7 +468,7 @@ function DadosJogador:ComprarUpgrade(id,nivelEsperado,ciclo)
 	local nivel=self:ObterUpgrade(id)
 	if nivelEsperado~=nivel or nivel>=#item.Precos then return false,"O nível mudou ou já está no máximo." end
 	local dados=self._perfil.Data
-	if (dados.Reencarnacoes or 0)<item.Renascimentos then return false,"Disponível após "..item.Renascimentos.." renascimento(s)." end
+	local reqRen=Upgrades.RenascimentosNecessarios(item,nivel+1); if (dados.Reencarnacoes or 0)<reqRen then return false,"Disponível após "..reqRen.." renascimento(s)." end
 	if not InteiroGrande.eValido(self:ObterSaldo()) then return false,"Saldo inválido." end
 	local saldo=InteiroGrande.subtrair(self:ObterSaldo(),item.Precos[nivel+1])
 	if not saldo then return false,"Dinheiro insuficiente." end
@@ -508,6 +514,14 @@ function DadosJogador:Reencarnar(indiceEsperado)
 	end)
 	if not preparou then return false, "Recompensas invalidas; nenhum progresso foi reiniciado." end
 	novo.Reencarnacoes, novo.Vidas = estado.Reencarnacoes + 1, estado.VidaDestino
+novo.Upgrades = novo.Upgrades or {}
+for _, upItem in Upgrades.Itens do
+if upItem.Permanente and upItem.Id ~= "Expansao" then
+novo.Upgrades[upItem.Id] = Upgrades.Nivel(dados, upItem.Id)
+end
+end
+local capIni = Upgrades.CapitalInicial(novo.Upgrades.CapitalInicial or 0)
+if capIni ~= "0" then novo.Dinheiro = capIni end
 	Historico.Evento(novo,"Renascimento",{VidasAntes=dados.Vidas,VidasDepois=novo.Vidas,Dinheiro=dados.Dinheiro})
 	self._perfil.Data = novo
 	self._ganhos,self._ultimaTaxa="0","0"
@@ -616,9 +630,12 @@ function DadosJogador:ComprarMaquina(maquinaId)
 	if item.Receita then return false, "Esta peça é obtida por craft." end
 	if item.Obtencao == "Ascensão" then return false, "Esta peça é obtida por Ascensão." end
 	if not self:EstaAtivo() then return false, "Dados ainda nao estao disponiveis." end
-	if not DisponibilidadeLoja(item, self._perfil.Data.Ascensoes) then
-		return false, "Peça indisponível na loja neste estágio de Ascensão."
-	end
+	if not DisponibilidadeLoja(item, self._perfil.Data.Ascensoes, self._perfil.Data.Reencarnacoes) then
+if (self._perfil.Data.Ascensoes or 0) == 0 and (item.RenascimentosMinimos or 0) > (self._perfil.Data.Reencarnacoes or 0) then
+return false, "Peça disponível na loja após " .. item.RenascimentosMinimos .. " renascimento(s)."
+end
+return false, "Peça indisponível na loja neste estágio de Ascensão."
+end
 	if not InteiroGrande.eValido(self:ObterSaldo()) then return false, "Saldo invalido." end
 	if type(self._perfil.Data.Inventory) ~= "table" then return false, "Inventario invalido." end
 	local quantidade = self:ObterQuantidade(maquinaId)
@@ -1221,7 +1238,7 @@ local noEstoque = self:ObterQuantidade(id) or 0
 local reaproveitadas = naPlotUsadas[id] or 0
 local comprar = math.max(0, qtd - noEstoque - reaproveitadas)
 if comprar > 0 then
-if not DisponibilidadeLoja(cat, self._perfil.Data.Ascensoes) or not InteiroGrande.eValido(cat.Preco) then
+if not DisponibilidadeLoja(cat, self._perfil.Data.Ascensoes, self._perfil.Data.Reencarnacoes) or not InteiroGrande.eValido(cat.Preco) then
 faltamPermanentes = true
 else
 local subtotal = InteiroGrande.multiplicar(cat.Preco, tostring(comprar))

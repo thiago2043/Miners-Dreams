@@ -1,3 +1,4 @@
+local InterpretarInteiro=require(game:GetService("ReplicatedStorage").Shared.InterpretarInteiro)
 local R=game:GetService("ReplicatedStorage")
 local Catalogo=require(R.Shared.CatalogoMaquinas)
 local Upgrades=require(R.Shared.Upgrades)
@@ -46,9 +47,12 @@ function E.Validar(p)
 	if p.Tipo=="Zerar" then
 		if not p.Confirmacao or not p.Confirmacao:match("^[1-9]%d*$") then return false,"Digite o UserId do jogador para confirmar a limpeza." end
 	elseif p.Tipo=="Dinheiro" then
-		if not Inteiro.eValido(p.Valor) or #p.Valor>10005 or not Inteiro.eValido(p.Esperado) or #p.Esperado>10005 then return false,"Use o dinheiro inteiro em dígitos, até 10005 caracteres." end
+  if type(p.Valor)=="string" and not Inteiro.eValido(p.Valor) then local okInt=InterpretarInteiro(p.Valor); if okInt then p.Valor=okInt end end
+  if not Inteiro.eValido(p.Valor) or #p.Valor>10005 or not Inteiro.eValido(p.Esperado) or #p.Esperado>10005 then return false,"Use o dinheiro inteiro em dígitos, até 10005 caracteres." end
 	elseif p.Tipo=="Vidas" then
 		if not inteiro(p.Valor,1,2^53-1) or not inteiro(p.Esperado,1,2^53-1) then return false,"Quantidade de vidas inválida." end
+ elseif p.Tipo=="Reencarnacoes" or p.Tipo=="Ascensoes" or p.Tipo=="Transicoes" then
+  if not inteiro(p.Valor,0,2^53-1) or not inteiro(p.Esperado,0,2^53-1) then return false,"Valor de progressao invalido." end
 	elseif p.Tipo=="Upgrade" then
 		if not Upgrades.Item(p.Chave) or not Upgrades.Valido(p.Valor,p.Chave) or not Upgrades.Valido(p.Esperado,p.Chave) then return false,"Upgrade ou nível inválido." end
 	elseif p.Tipo=="Inventario" then
@@ -75,6 +79,9 @@ function E.Aplicar(dados,p,construcao,jogador)
 	local antes
 	if p.Tipo=="Dinheiro" then antes=d.Dinheiro
 	elseif p.Tipo=="Vidas" then antes=d.Vidas
+ elseif p.Tipo=="Reencarnacoes" then antes=d.Reencarnacoes or 0
+ elseif p.Tipo=="Ascensoes" then antes=d.Ascensoes or 0
+ elseif p.Tipo=="Transicoes" then antes=d.Transicoes or 0
 	elseif p.Tipo=="Upgrade" then antes=dados:ObterUpgrade(p.Chave)
 	elseif p.Tipo=="Inventario" then antes=dados:ObterQuantidade(p.Chave)
 	else return construcao.Administrar(jogador,p) end
@@ -83,6 +90,9 @@ function E.Aplicar(dados,p,construcao,jogador)
 	local efeitos
 	if p.Tipo=="Dinheiro" then dados:_DefinirSaldo(Inteiro.somar("0",p.Valor))
 	elseif p.Tipo=="Vidas" then d.Vidas=p.Valor
+ elseif p.Tipo=="Reencarnacoes" then d.Reencarnacoes=p.Valor
+ elseif p.Tipo=="Ascensoes" then d.Ascensoes=p.Valor; d.Transicoes=math.max(d.Transicoes or 0,p.Valor)
+ elseif p.Tipo=="Transicoes" then d.Transicoes=p.Valor
 	elseif p.Tipo=="Inventario" then
 if p.Valor<#dados:_ObterVariantes(p.Chave) then return false,"A quantidade não pode excluir variantes personalizadas. Recolha ou remova essas unidades primeiro." end
 dados:_DefinirQuantidade(p.Chave,p.Valor)

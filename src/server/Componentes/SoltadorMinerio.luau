@@ -19,7 +19,7 @@ function SoltadorMinerio:Atualizar(agora)
   local dadosDono = self._maquina:ObterDadosDono()
   if not dadosDono then return end
 
-  self._proximaGeracao = agora + self._configuracao.Intervalo
+  self._proximaGeracao = agora + Efeitos.IntervaloCadencia(self._configuracao.Intervalo, self._maquina:ObterNivelUpgrade("Cadencia"))
   local modelo = self._maquina:ObterModelo()
   local saida = self._saidaCache
   if not saida or not saida:IsDescendantOf(modelo) or saida.Name ~= self._configuracao.Saida then
@@ -33,11 +33,15 @@ function SoltadorMinerio:Atualizar(agora)
   local pose = if saida:IsA("Attachment") then saida.WorldCFrame else saida.CFrame
   local definicao = self._configuracao.Minerio
   local nivel = self._maquina:ObterNivelUpgrade("Extracao")
-  if nivel > 0 then
-    if self._nivelExtracaoCache ~= nivel or self._valorBaseCache ~= definicao.Valor then
+  local nivelCraft = if self._configuracao.Craft then self._maquina:ObterNivelUpgrade("MaestriaCraft") else 0
+  if nivel > 0 or nivelCraft > 0 then
+    if self._nivelExtracaoCache ~= nivel or self._nivelCraftCache ~= nivelCraft or self._valorBaseCache ~= definicao.Valor then
       self._nivelExtracaoCache = nivel
+      self._nivelCraftCache = nivelCraft
       self._valorBaseCache = definicao.Valor
-      self._valorCalculadoCache = Efeitos.Extracao(definicao.Valor, nivel)
+      local v = if nivel > 0 then Efeitos.Extracao(definicao.Valor, nivel) else definicao.Valor
+      if nivelCraft > 0 then v = Efeitos.MaestriaCraftBase(v, nivelCraft) end
+      self._valorCalculadoCache = v
     end
     definicao = table.clone(definicao)
     definicao.Valor = self._valorCalculadoCache

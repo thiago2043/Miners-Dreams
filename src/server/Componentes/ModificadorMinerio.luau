@@ -75,8 +75,10 @@ function ModificadorMinerio:AoTocar(minerio, sensor)
   local parte, config = minerio:ObterParte(), self._configuracao
   local etapa = if sensor then table.find(self._sensores or {}, sensor) else 1
   local passagem = self._passagens[parte] or { Etapas = {}, Iniciada = false }
+  local usosAntes = if not passagem.Iniciada then minerio:ObterUsosModificador(self._chaveUsos) else -1
+  local primeiroTipo = (not passagem.Iniciada) and (usosAntes == 0)
   if not passagem.Iniciada then
-    passagem.Copia = config.Renascimento and minerio:ObterUsosModificador(self._chaveUsos) > 0
+    passagem.Copia = config.Renascimento and usosAntes > 0
   end
   if passagem.Copia then
     local n = config.Etapas
@@ -84,11 +86,40 @@ function ModificadorMinerio:AoTocar(minerio, sensor)
     if not minerio:AdicionarBonusCopias(depois - antes) then return end
   else
     local multiplicador = if config.MultiplicadoresFaixas then config.MultiplicadoresFaixas[etapa] else config.Multiplicador
+    if not passagem.Iniciada then
+      local calLv = self._maquina:ObterNivelUpgrade("Calibracao")
+      if calLv > 0 then
+        multiplicador = InteiroGrande.multiplicarDecimal(multiplicador, Efeitos.FatorCalibracaoMult(calLv))
+      end
+      if config.Craft then
+        local mstLv = self._maquina:ObterNivelUpgrade("MaestriaCraft")
+        if mstLv > 0 then
+          multiplicador = InteiroGrande.multiplicarDecimal(multiplicador, Efeitos.FatorCraftModificador(mstLv))
+        end
+      elseif config.Renascimento and config.MaquinaId then
+        local resLv = self._maquina:ObterNivelUpgrade("Ressonancia")
+        if resLv > 0 then
+          local dados = self._maquina:ObterDadosDono()
+          local copias = if dados and dados.ObterCopiasRenascimento then dados:ObterCopiasRenascimento(config.MaquinaId) else 1
+          if copias > 1 then
+            multiplicador = InteiroGrande.multiplicarDecimal(multiplicador, Efeitos.FatorRessonancia(resLv, copias - 1))
+          end
+        end
+      end
+    end
     local valor = minerio:CalcularValor(multiplicador, nil, true)
-    if not valor or not minerio:DefinirValor(valor) then return end
+    if not valor then return end
+    -- Sinergia de Linha: aplicada diretamente ao valor atual do minerio a cada novo modificador distinto.
+    if primeiroTipo then
+      local sinLv = self._maquina:ObterNivelUpgrade("Sinergia")
+      if sinLv > 0 then
+        valor = Efeitos.Sinergia(valor, sinLv)
+      end
+    end
+    if not minerio:DefinirValor(valor) then return end
   end
   if valorAnterior and minerio:ObterValor() ~= valorAnterior then minerio.ModificadoNaLinha = true end
-  if not passagem.Iniciada and config.LimiteUsos then
+  if not passagem.Iniciada then
     if minerio.IncrementarUsosModificador then
       minerio:IncrementarUsosModificador(self._chaveUsos)
     else

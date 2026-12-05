@@ -277,7 +277,7 @@ end
 end
 
 local chaveDescricao = ""
-for _, a in { "Extracao", "Fundicao", "Motores", "Calibracao" } do
+for _, a in { "Extracao", "Fundicao", "Motores", "Cadencia", "Sinergia", "Calibracao", "Ressonancia", "MaestriaCraft" } do
 chaveDescricao ..= tostring(self._jogador:GetAttribute("Upgrade_" .. a)) .. ":"
 end
 chaveDescricao ..= tostring(self._jogador:GetAttribute("VelocidadeMotores")) .. ":" .. tostring(self._jogador:GetAttribute("NotacaoNumerica")) .. ":" .. tostring(self._jogador.LocaleId)
@@ -419,7 +419,7 @@ function PainelPecas:AtualizarSaldo()
 if self._destruido or self.Aba ~= "Loja" then return end
 local saldo = self._jogador:GetAttribute("Dinheiro")
 local ascensoes = self._jogador:GetAttribute("Ascensoes")
-self._grade:DefinirSaldo(saldo, ascensoes)
+self._grade:DefinirSaldo(saldo, ascensoes, self._jogador:GetAttribute("Reencarnacoes"))
 local id = self._selecao and self._selecao.MaquinaId
 local item = id and Catalogo[id]
 local podePagar = if item and not item.Obtencao and InteiroGrande.eValido(saldo) and InteiroGrande.eValido(item.Preco)
